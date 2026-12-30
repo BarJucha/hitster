@@ -12,7 +12,7 @@ def run() -> None:
     settings = get_settings()
     print(
         f"\n  Hitster uruchamia się na: http://{settings.app_host}:{settings.app_port}\n"
-        "  (Pamiętaj, aby otwierać adres z 127.0.0.1 zamiast localhost ze względu na Spotify OAuth)\n"
+        "  (Używaj adresu 127.0.0.1 zamiast localhost ze względu na wymogi Spotify OAuth)\n"
     )
     uvicorn.run(
         "hitster.main:app",

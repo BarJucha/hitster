@@ -32,7 +32,7 @@ class SnippetPlaybackCoordinator:
         duration_seconds: int,
         pause_callback: Callable[[SpotifyDeviceId], Awaitable[None]],
     ) -> None:
-        """Cancel previous timer and schedule an automatic Spotify pause after `duration_seconds`."""
+        """Cancel previous timer and schedule automatic Spotify pause after `duration_seconds`."""
         self.cancel_timer(game_id)
         self._last_device_by_game[game_id] = device_id
 

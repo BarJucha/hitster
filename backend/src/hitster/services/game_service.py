@@ -110,7 +110,7 @@ class GameService:
         playlist_ref: str,
         playlist_source: PlaylistSourceKind,
     ) -> GameModel:
-        """Create a new game, deal 1 face-up starting card + 2 tokens per player, and start Turn 1."""
+        """Create a new game, deal starting cards + tokens, and start Turn 1."""
         validated_players = self._validate_and_assign_player_colors(players_input)
         inspection = await self._playlists.inspect_and_cache_playlist(playlist_ref)
 
@@ -199,7 +199,7 @@ class GameService:
         return await self.get_game(game_id)
 
     async def draw_turn_track(self, game_id: GameId) -> GameModel:
-        """Start standard turn (`CHOOSE_ACTION` -> `LISTENING_AND_PLACING`) by drawing a hidden card."""
+        """Start standard turn (`CHOOSE_ACTION` -> `LISTENING_AND_PLACING`) by drawing a song."""
         game = await self.get_game(game_id)
         turn = self._require_active_turn(game, expected_phases=(TurnPhase.CHOOSE_ACTION,))
 
@@ -270,7 +270,7 @@ class GameService:
         return await self.get_game(game_id)
 
     async def skip_turn_track(self, game_id: GameId) -> GameModel:
-        """Spend 1 token during `LISTENING_AND_PLACING` to discard current song and draw a new one."""
+        """Spend 1 token during `LISTENING_AND_PLACING` to discard song and draw a new one."""
         game = await self.get_game(game_id)
         turn = self._require_active_turn(
             game, expected_phases=(TurnPhase.LISTENING_AND_PLACING,)
@@ -359,7 +359,7 @@ class GameService:
         return await self.get_game(game_id)
 
     async def reveal_turn_card(self, game_id: GameId) -> GameModel:
-        """Reveal the hidden card, consume challenge tokens, resolve winner, and check 10-card win."""
+        """Reveal hidden card, consume challenge tokens, resolve winner, and check 10-card win."""
         game = await self.get_game(game_id)
         turn = self._require_active_turn(game, expected_phases=(TurnPhase.CHALLENGING,))
         if turn.placed_slot_index is None or turn.track is None:
@@ -605,7 +605,11 @@ class GameService:
             seen_colors.add(chosen_hex)
 
             color_label = entry.color_name or next(
-                (label for label, hex_val in DEFAULT_PLAYER_COLORS if hex_val.upper() == chosen_hex),
+                (
+                    label
+                    for label, hex_val in DEFAULT_PLAYER_COLORS
+                    if hex_val.upper() == chosen_hex
+                ),
                 default_name,
             )
             assigned.append((cleaned_name, color_label, chosen_hex))
@@ -687,7 +691,7 @@ class GameService:
 
     @staticmethod
     def _finish_game_by_deck_exhaustion(game: GameModel, turn: TurnModel) -> None:
-        """Apply deck-exhaustion tie-breaker: most cards, then most tokens (shared win on full tie)."""
+        """Apply deck-exhaustion tie-breaker: most cards, then most tokens."""
         game.status = GameStatus.FINISHED.value
         turn.phase = TurnPhase.GAME_FINISHED.value
 

@@ -103,7 +103,8 @@ class SpotifyApiClient:
         )
         if response.status_code >= 400:
             raise SpotifyAuthError(
-                f"Nie udało się wymienić kodu autoryzacyjnego Spotify (HTTP {response.status_code})."
+                "Wymiana kodu autoryzacyjnego Spotify nie powiodła się "
+                f"(HTTP {response.status_code})."
             )
         payload = response.json()
         return SpotifyTokenPayload(

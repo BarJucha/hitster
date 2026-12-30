@@ -27,9 +27,9 @@ _STATUS_BY_EXCEPTION: tuple[tuple[type[HitsterError], int], ...] = (
     (PlaybackLimitReachedError, status.HTTP_409_CONFLICT),
     (InvalidStateTransitionError, status.HTTP_409_CONFLICT),
     (InsufficientTokensError, status.HTTP_409_CONFLICT),
-    (ChallengeRuleViolationError, status.HTTP_422_UNPROCESSABLE_ENTITY),
+    (ChallengeRuleViolationError, status.HTTP_422_UNPROCESSABLE_CONTENT),
     (DeckExhaustedError, status.HTTP_409_CONFLICT),
-    (DomainValidationError, status.HTTP_422_UNPROCESSABLE_ENTITY),
+    (DomainValidationError, status.HTTP_422_UNPROCESSABLE_CONTENT),
 )
 
 

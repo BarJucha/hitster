@@ -92,7 +92,7 @@ class PlaylistService:
 
         if not tracks:
             raise DomainValidationError(
-                f"Playlista '{summary.name}' nie zawiera żadnych odtwarzalnych utworów z rokiem wydania."
+                f"Playlista '{summary.name}' nie zawiera odtwarzalnych utworów z rokiem wydania."
             )
 
         await self._track_repo.upsert_many(tracks)

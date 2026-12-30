@@ -62,22 +62,18 @@ export function ConnectPage({
 
               <div className="connected-panel__badges">
                 <span
-                  className={`status-pill ${authStatus.is_premium ? "status-pill--ok" : "status-pill--err"}`}
-                >
-                  {authStatus.is_premium ? "Spotify Premium" : "Brak Premium"}
-                </span>
-                <span
                   className={`status-pill ${sdkReady ? "status-pill--ok" : "status-pill--wait"}`}
                 >
-                  {sdkReady ? "Odtwarzacz SDK aktywny" : "Inicjalizacja SDK..."}
+                  {sdkReady ? "Odtwarzacz Spotify Premium gotowy" : "Inicjalizacja odtwarzacza SDK..."}
                 </span>
               </div>
             </div>
 
-            {!authStatus.is_premium && (
+            {!authStatus.is_premium && !sdkReady && (
               <div className="notice-box notice-box--warn">
-                Spotify Web Playback SDK wymaga aktywnego konta{" "}
-                <strong>Spotify Premium</strong> do odtwarzania utworów w przeglądarce.
+                Spotify nie potwierdziło statusu Premium przez profil <code>/me</code>. Jeśli
+                masz plan Premium (np. Family), kliknij <strong>Rozłącz konto</strong> i połącz
+                się ponownie lub poczekaj na inicjalizację odtwarzacza SDK.
               </div>
             )}
 
@@ -109,7 +105,6 @@ export function ConnectPage({
               <button
                 type="button"
                 className="btn btn--primary btn--lg"
-                disabled={!authStatus.is_premium}
                 onClick={onContinueToLobby}
               >
                 Skonfiguruj nową grę →

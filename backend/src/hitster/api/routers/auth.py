@@ -74,7 +74,7 @@ async def spotify_oauth_callback(
 async def get_web_playback_sdk_token(
     auth_service: Annotated[AuthService, Depends(get_auth_service)],
 ) -> SdkTokenResponse:
-    token = await auth_service.get_valid_access_token(require_premium=True)
+    token = await auth_service.get_valid_access_token(require_premium=False)
     return SdkTokenResponse(access_token=token)
 
 

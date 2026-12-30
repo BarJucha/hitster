@@ -53,7 +53,7 @@ export function LobbyPage({
     ];
   });
 
-  const [activeTab, setActiveTab] = useState<PlaylistSourceKind>("curated");
+  const [activeTab, setActiveTab] = useState<PlaylistSourceKind>("user");
   const [curatedList, setCuratedList] = useState<CuratedPlaylist[]>([]);
   const [userPlaylists, setUserPlaylists] = useState<UserPlaylist[]>([]);
   const [isLoadingUserPlaylists, setIsLoadingUserPlaylists] = useState<boolean>(false);
@@ -99,16 +99,27 @@ export function LobbyPage({
     void refreshHistoryStats();
     hitsterApi
       .getCuratedPlaylists()
-      .then((items) => {
-        setCuratedList(items);
-        if (items.length > 0) {
-          setSelectedPlaylistRef(items[0].playlist_id);
-          void loadPreview(items[0].playlist_id);
+      .then((items) => setCuratedList(items))
+      .catch(() => undefined);
+
+    setIsLoadingUserPlaylists(true);
+    hitsterApi
+      .getUserPlaylists()
+      .then((mine) => {
+        setUserPlaylists(mine);
+        if (mine.length > 0) {
+          setSelectedPlaylistRef(mine[0].playlist_id);
+          void loadPreview(mine[0].playlist_id);
         }
       })
       .catch((err) => {
-        onError(err instanceof Error ? err.message : "Błąd ładowania gotowych playlist.");
-      });
+        onError(
+          err instanceof Error
+            ? err.message
+            : "Nie udało się pobrać Twoich playlist ze Spotify.",
+        );
+      })
+      .finally(() => setIsLoadingUserPlaylists(false));
   }, [loadPreview, onError, refreshHistoryStats]);
 
   const handleSwitchTab = async (tab: PlaylistSourceKind): Promise<void> => {

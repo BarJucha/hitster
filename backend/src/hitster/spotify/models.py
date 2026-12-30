@@ -18,15 +18,22 @@ class SpotifyTokenPayload:
 
 @dataclass(slots=True, frozen=True)
 class SpotifyUserProfile:
-    """Minimal host profile needed to verify Spotify Premium capability."""
+    """Minimal host profile returned by GET /v1/me.
+
+    Note: Spotify removed the `product` field from GET /v1/me in February 2026.
+    When `product` is omitted (`None`), we assume Premium optimistically and let
+    the Spotify Web Playback SDK emit `account_error` if the account is Free.
+    """
 
     user_id: str
     display_name: str
-    product: str
+    product: str | None = None
 
     @property
     def is_premium(self) -> bool:
-        return self.product.lower() == "premium"
+        if self.product is None:
+            return True
+        return self.product.lower() not in {"free", "open"}
 
 
 @dataclass(slots=True, frozen=True)

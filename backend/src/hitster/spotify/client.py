@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Any, Protocol
 from urllib.parse import urlencode
 
@@ -17,6 +18,8 @@ from hitster.spotify.models import (
     SpotifyUserProfile,
 )
 from hitster.spotify.parser import parse_spotify_track_item
+
+logger = logging.getLogger(__name__)
 
 SPOTIFY_AUTHORIZE_URL = "https://accounts.spotify.com/authorize"
 SPOTIFY_TOKEN_URL = "https://accounts.spotify.com/api/token"
@@ -136,10 +139,16 @@ class SpotifyApiClient:
 
     async def get_current_user_profile(self, access_token: str) -> SpotifyUserProfile:
         data = await self._get_json("/me", access_token=access_token)
+        raw_product = data.get("product")
+        product = (
+            str(raw_product).strip()
+            if isinstance(raw_product, str) and raw_product.strip()
+            else None
+        )
         return SpotifyUserProfile(
             user_id=str(data.get("id", "")),
             display_name=str(data.get("display_name") or data.get("id") or "Spotify User"),
-            product=str(data.get("product") or "free"),
+            product=product,
         )
 
     async def get_user_playlists(self, access_token: str) -> list[SpotifyPlaylistSummary]:
@@ -170,7 +179,7 @@ class SpotifyApiClient:
                     if isinstance(owner, dict)
                     else ""
                 )
-                tracks_meta = entry.get("tracks")
+                tracks_meta = entry.get("items") or entry.get("tracks")
                 total_tracks = (
                     int(tracks_meta.get("total", 0)) if isinstance(tracks_meta, dict) else 0
                 )
@@ -198,10 +207,7 @@ class SpotifyApiClient:
         meta = await self._get_json(
             f"/playlists/{playlist_id}",
             access_token=access_token,
-            params={
-                "fields": "id,name,description,owner(display_name,id),tracks(total)",
-                "market": "from_token",
-            },
+            params={"market": "from_token"},
         )
         owner = meta.get("owner")
         owner_name = (
@@ -209,9 +215,9 @@ class SpotifyApiClient:
             if isinstance(owner, dict)
             else ""
         )
-        tracks_meta = meta.get("tracks")
+        tracks_page = meta.get("items") or meta.get("tracks")
         reported_total = (
-            int(tracks_meta.get("total", 0)) if isinstance(tracks_meta, dict) else 0
+            int(tracks_page.get("total", 0)) if isinstance(tracks_page, dict) else 0
         )
         summary = SpotifyPlaylistSummary(
             playlist_id=str(meta.get("id") or playlist_id),
@@ -223,29 +229,12 @@ class SpotifyApiClient:
 
         tracks: list[TrackCard] = []
         seen_ids: set[str] = set()
-        offset = 0
-        limit = 100
-        track_fields = (
-            "items(is_local,track(id,uri,name,type,is_local,is_playable,"
-            "duration_ms,artists(name),album(release_date))),next"
-        )
 
-        while offset < _MAX_PLAYLIST_TRACKS_FETCH:
-            page = await self._get_json(
-                f"/playlists/{playlist_id}/tracks",
-                access_token=access_token,
-                params={
-                    "limit": limit,
-                    "offset": offset,
-                    "market": "from_token",
-                    "fields": track_fields,
-                },
-            )
-            items = page.get("items")
-            if not isinstance(items, list) or not items:
-                break
-
-            for raw_item in items:
+        def _collect_items(page_obj: dict[str, Any]) -> None:
+            raw_items = page_obj.get("items")
+            if not isinstance(raw_items, list):
+                return
+            for raw_item in raw_items:
                 if not isinstance(raw_item, dict):
                     continue
                 parsed = parse_spotify_track_item(raw_item)
@@ -253,9 +242,36 @@ class SpotifyApiClient:
                     seen_ids.add(parsed.spotify_id)
                     tracks.append(parsed)
 
-            if page.get("next") is None:
+        next_url: str | None = None
+        if isinstance(tracks_page, dict) and isinstance(tracks_page.get("items"), list):
+            _collect_items(tracks_page)
+            raw_next = tracks_page.get("next")
+            next_url = raw_next if isinstance(raw_next, str) else None
+        else:
+            # Fallback if GET /playlists/{id} did not embed items inline
+            try:
+                first_page = await self._get_json(
+                    f"/playlists/{playlist_id}/items",
+                    access_token=access_token,
+                    params={"limit": 100, "offset": 0, "market": "from_token"},
+                )
+            except SpotifyApiError:
+                first_page = await self._get_json(
+                    f"/playlists/{playlist_id}/tracks",
+                    access_token=access_token,
+                    params={"limit": 100, "offset": 0, "market": "from_token"},
+                )
+            _collect_items(first_page)
+            raw_next = first_page.get("next")
+            next_url = raw_next if isinstance(raw_next, str) else None
+
+        while next_url and len(tracks) < _MAX_PLAYLIST_TRACKS_FETCH:
+            if not next_url.startswith(SPOTIFY_API_BASE_URL):
                 break
-            offset += limit
+            page = await self._get_json_absolute(next_url, access_token=access_token)
+            _collect_items(page)
+            raw_next = page.get("next")
+            next_url = raw_next if isinstance(raw_next, str) else None
 
         return summary, tracks
 
@@ -319,15 +335,44 @@ class SpotifyApiClient:
         access_token: str,
         params: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        response = await self._http.get(
+        return await self._get_json_absolute(
             f"{SPOTIFY_API_BASE_URL}{path}",
+            access_token=access_token,
+            params=params,
+        )
+
+    async def _get_json_absolute(
+        self,
+        url: str,
+        *,
+        access_token: str,
+        params: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        response = await self._http.get(
+            url,
             params=params,
             headers=self._bearer_headers(access_token),
         )
+        if response.status_code >= 400:
+            logger.warning(
+                "Spotify GET %s failed with HTTP %s: %s",
+                url,
+                response.status_code,
+                response.text[:300],
+            )
         if response.status_code == 401:
             raise SpotifyAuthError("Token dostępu Spotify wygasł.")
+        if response.status_code == 403:
+            raise SpotifyApiError(
+                "Spotify zablokowało dostęp do tej playlisty (HTTP 403). "
+                "W trybie Development Mode Spotify pozwala czytać wyłącznie playlisty, "
+                "których jesteś właścicielem lub współautorem."
+            )
         if response.status_code == 404:
-            raise SpotifyApiError("Nie znaleziono żądanej playlisty lub zasobu w Spotify.")
+            raise SpotifyApiError(
+                f"Spotify zwróciło HTTP 404 dla {url.removeprefix(SPOTIFY_API_BASE_URL)} — "
+                "playlista nie istnieje lub jest playlistą redakcyjną niedostępną w Dev Mode."
+            )
         if response.status_code >= 400:
             raise SpotifyApiError(
                 f"Błąd komunikacji ze Spotify Web API (HTTP {response.status_code})."

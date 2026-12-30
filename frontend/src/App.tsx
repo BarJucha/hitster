@@ -31,7 +31,7 @@ export function App() {
   const [isRematchLoading, setIsRematchLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const sdkEnabled = Boolean(authStatus?.authenticated && authStatus.is_premium);
+  const sdkEnabled = Boolean(authStatus?.authenticated);
   const spotifyPlayer = useSpotifyPlayer(sdkEnabled);
 
   useEffect(() => {

@@ -59,11 +59,16 @@ def parse_release_year(release_date: str | None) -> int | None:
 
 
 def parse_spotify_track_item(raw_item: dict[str, Any]) -> TrackCard | None:
-    """Convert a Spotify playlist item JSON dict into a `TrackCard`, filtering invalid items."""
+    """Convert a Spotify playlist item JSON dict into a `TrackCard`, filtering invalid items.
+
+    Supports both the 2026 `/playlists/{id}/items` schema (`item` key)
+    and the legacy `/playlists/{id}/tracks` schema (`track` key).
+    """
     if raw_item.get("is_local") is True:
         return None
 
-    track_obj = raw_item.get("track")
+    raw_track = raw_item.get("item")
+    track_obj = raw_track if isinstance(raw_track, dict) else raw_item.get("track")
     if not isinstance(track_obj, dict):
         return None
     if track_obj.get("type") not in (None, "track"):

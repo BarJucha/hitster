@@ -75,6 +75,11 @@ def test_parse_spotify_track_item_filters_and_parses() -> None:
     assert parsed.artist == "a-ha"
     assert parsed.release_year == 1985
 
+    # Supports new 2026 `/playlists/{id}/items` schema (`item` key) as well
+    parsed_new_schema = parse_spotify_track_item({"is_local": False, "item": valid_raw["track"]})
+    assert parsed_new_schema is not None
+    assert parsed_new_schema.title == "Take On Me"
+
     # Local or unplayable items return None
     assert parse_spotify_track_item({"is_local": True, "track": valid_raw["track"]}) is None
     unplayable = {"is_local": False, "track": {**valid_raw["track"], "is_playable": False}}  # type: ignore[dict-item]

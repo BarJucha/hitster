@@ -517,7 +517,7 @@ class GameService:
                 f"Wykorzystano już limit {MAX_PLAYS_PER_TRACK} odsłuchań dla tego utworu."
             )
 
-        access_token = await self._auth.get_valid_access_token(require_premium=True)
+        access_token = await self._auth.get_valid_access_token(require_premium=False)
         start_ms = compute_snippet_start_ms(turn.track.duration_ms, self._snippet_seconds)
 
         await self._spotify.start_track_playback(

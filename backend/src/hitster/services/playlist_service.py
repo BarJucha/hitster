@@ -77,9 +77,20 @@ class PlaylistService:
         return specs
 
     async def list_user_playlists(self) -> list[SpotifyPlaylistSummary]:
-        """Fetch playlists owned or followed by the authenticated Spotify user."""
+        """Fetch playlists from the authenticated Spotify account, prioritizing owned ones."""
         token = await self._auth.get_valid_access_token()
-        return await self._spotify.get_user_playlists(token)
+        status = await self._auth.get_status()
+        playlists = await self._spotify.get_user_playlists(token)
+
+        if status.display_name or status.spotify_user_id:
+            owned_labels = {
+                v.casefold()
+                for v in (status.display_name, status.spotify_user_id)
+                if v
+            }
+            playlists.sort(key=lambda pl: pl.owner_name.casefold() not in owned_labels)
+
+        return playlists
 
     async def inspect_and_cache_playlist(
         self,

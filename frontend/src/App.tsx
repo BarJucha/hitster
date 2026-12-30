@@ -174,6 +174,8 @@ export function App() {
           deviceId={spotifyPlayer.deviceId}
           sdkReady={spotifyPlayer.isReady}
           activateAudio={spotifyPlayer.activateAudio}
+          pauseLocal={spotifyPlayer.pauseLocal}
+          resumeLocal={spotifyPlayer.resumeLocal}
           onGameUpdated={handleGameStateChange}
           onExitToLobby={() => setScreen("lobby")}
           onError={(msg) => setErrorMessage(msg)}

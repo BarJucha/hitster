@@ -25,6 +25,9 @@ export interface ActiveStageProps {
   readonly draggingChallengerId: PlayerId | null;
   readonly onSelectMysterySlot: (slotIndex: SlotIndex) => void;
   readonly onPlaceChallenge: (playerId: PlayerId, slotIndex: SlotIndex) => void;
+  readonly onSelectChallenger: (playerId: PlayerId) => void;
+  readonly onDragStartChallenger: (playerId: PlayerId) => void;
+  readonly onDragEndChallenger: () => void;
   readonly onRemoveChallengeFromSlot: (slotIndex: SlotIndex) => void;
 }
 
@@ -51,6 +54,9 @@ export function ActiveStage({
   draggingChallengerId,
   onSelectMysterySlot,
   onPlaceChallenge,
+  onSelectChallenger,
+  onDragStartChallenger,
+  onDragEndChallenger,
   onRemoveChallengeFromSlot,
 }: ActiveStageProps) {
   const playersById = new Map<PlayerId, PlayerState>(allPlayers.map((p) => [p.id, p]));
@@ -98,17 +104,6 @@ export function ActiveStage({
           </span>
         </div>
 
-        <div className="active-stage__phase-banner">
-          {turn.phase === "choose_action" && "Wybierz akcję rozpoczynającą turę"}
-          {turn.phase === "listening_and_placing" &&
-            "Odsłuchaj utwór i wskaż przedział czasowy na swojej osi"}
-          {turn.phase === "challenging" &&
-            "Faza sprzeciwu — inni gracze mogą położyć swój kolorowy żeton na wolnym przedziale"}
-          {turn.phase === "revealed" && "Karta odkryta — rozstrzygnięcie tury"}
-          {turn.phase === "guaranteed_revealed" &&
-            "Zakupiono gwarantowaną kartę za 3 żetony!"}
-        </div>
-
         <div className="active-stage__tokens">
           <TokenBadge
             playerId={activePlayer.id}
@@ -124,7 +119,10 @@ export function ActiveStage({
       <div
         className={[
           "active-stage__timeline",
-          activePlayer.timeline.length >= 7 ? "active-stage__timeline--dense" : "",
+          activePlayer.timeline.length >= 6 && activePlayer.timeline.length < 8
+            ? "active-stage__timeline--dense"
+            : "",
+          activePlayer.timeline.length >= 8 ? "active-stage__timeline--ultra" : "",
         ]
           .filter(Boolean)
           .join(" ")}
@@ -137,6 +135,11 @@ export function ActiveStage({
           const isChosenByActive = effectiveActiveSlot === slotIdx;
           const isSlotFreeInChallenge = !isChosenByActive && challengerPlayer === null;
 
+          const isSameYearGap =
+            slotIdx > 0 &&
+            slotIdx < activePlayer.timeline.length &&
+            activePlayer.timeline[slotIdx - 1].year === activePlayer.timeline[slotIdx].year;
+
           const cardAfterSlot =
             slotIdx < activePlayer.timeline.length
               ? activePlayer.timeline[slotIdx]
@@ -144,7 +147,7 @@ export function ActiveStage({
 
           return (
             <Fragment key={`slot-group-${slotIdx}`}>
-              {showSlots && (
+              {showSlots && !isSameYearGap && (
                 <TimelineSlot
                   slotIndex={slotIdx}
                   labelHint={buildSlotHint(activePlayer.timeline.length, slotIdx, years)}
@@ -152,6 +155,9 @@ export function ActiveStage({
                   activePlayerColor={activePlayer.color_hex}
                   isSelectedByActivePlayer={isChosenByActive}
                   challengerPlayer={challengerPlayer}
+                  isSelectedChallenger={
+                    challengerPlayer !== null && selectedChallengerId === challengerPlayer.id
+                  }
                   isWinningSlot={
                     turn.phase === "revealed" && turn.winning_slot_index === slotIdx
                   }
@@ -167,6 +173,9 @@ export function ActiveStage({
                       onPlaceChallenge(selectedChallengerId, targetSlot);
                     }
                   }}
+                  onSelectPlacedChallenger={onSelectChallenger}
+                  onDragStartPlacedChallenger={onDragStartChallenger}
+                  onDragEndPlacedChallenger={onDragEndChallenger}
                   onRemoveChallengeFromSlot={onRemoveChallengeFromSlot}
                 />
               )}

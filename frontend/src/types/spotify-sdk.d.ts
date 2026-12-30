@@ -27,6 +27,7 @@ export interface SpotifyWebPlayer {
   disconnect(): void;
   togglePlay(): Promise<void>;
   pause(): Promise<void>;
+  resume(): Promise<void>;
   activateElement(): Promise<void>;
   addListener(event: "ready" | "not_ready", cb: (data: SpotifyReadyEvent) => void): boolean;
   addListener(

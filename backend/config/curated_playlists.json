@@ -1,38 +1,1680 @@
 [
   {
-    "id": "37i9dQZF1DX4UtSsGT1Sbe",
-    "name": "All Out 80s",
-    "category": "Dekady",
-    "description": "Największe światowe przeboje lat 80."
+    "id": "local_greatest_hits",
+    "name": "Światowe Klasyki (1960–2026)",
+    "category": "Lokalna • Gotowiec",
+    "description": "Wbudowana lista 140 światowych hitów z lat 1960–2026 (20 na dekadę, min. 1 na każdy rok) z oryginalnymi latami wydania — działa bez limitów Spotify Dev Mode.",
+    "tracks": [
+      {
+        "spotify_id": "4Hhv2vrOTy89HFRcjU3QOx",
+        "title": "At Last",
+        "artist": "Etta James",
+        "year": 1960,
+        "duration_ms": 179693
+      },
+      {
+        "spotify_id": "3yynTGop36uo9uI4AFn0mJ",
+        "title": "Georgia on My Mind",
+        "artist": "Ray Charles",
+        "year": 1960,
+        "duration_ms": 220386
+      },
+      {
+        "spotify_id": "3SdTKo2uVsxFblQjpScoHy",
+        "title": "Stand by Me",
+        "artist": "Ben E. King",
+        "year": 1961,
+        "duration_ms": 180055
+      },
+      {
+        "spotify_id": "44AyOl4qVkzS48vBsbNXaC",
+        "title": "Can't Help Falling in Love",
+        "artist": "Elvis Presley",
+        "year": 1961,
+        "duration_ms": 185877
+      },
+      {
+        "spotify_id": "4fQMGlCawbTkH9yPPZ49kP",
+        "title": "Green Onions",
+        "artist": "Booker T. & the M.G.'s",
+        "year": 1962,
+        "duration_ms": 176333
+      },
+      {
+        "spotify_id": "0BAM03vv3SHac8amyA181E",
+        "title": "Do You Love Me",
+        "artist": "The Contours",
+        "year": 1962,
+        "duration_ms": 172190
+      },
+      {
+        "spotify_id": "5J3Mf6dyqeGy67yuQ7ql9B",
+        "title": "I Want to Hold Your Hand",
+        "artist": "The Beatles",
+        "year": 1963,
+        "duration_ms": 82397
+      },
+      {
+        "spotify_id": "1WN4uNclrDuczTO3bCr8s1",
+        "title": "Be My Baby",
+        "artist": "The Ronettes",
+        "year": 1963,
+        "duration_ms": 160906
+      },
+      {
+        "spotify_id": "48i055G1OT5KxGGftwFxWy",
+        "title": "Oh, Pretty Woman",
+        "artist": "Roy Orbison",
+        "year": 1964,
+        "duration_ms": 178929
+      },
+      {
+        "spotify_id": "3TETmhGNWOcquUTtcr6RIR",
+        "title": "The House of the Rising Sun",
+        "artist": "The Animals",
+        "year": 1964,
+        "duration_ms": 269906
+      },
+      {
+        "spotify_id": "3BQHpFgAp4l80e1XslIjNI",
+        "title": "Yesterday",
+        "artist": "The Beatles",
+        "year": 1965,
+        "duration_ms": 125666
+      },
+      {
+        "spotify_id": "2PzU4IB8Dr6mxV3lHuaG34",
+        "title": "(I Can't Get No) Satisfaction",
+        "artist": "The Rolling Stones",
+        "year": 1965,
+        "duration_ms": 222813
+      },
+      {
+        "spotify_id": "6aU6a9tdn2vHhnPGlboFZX",
+        "title": "Good Vibrations",
+        "artist": "The Beach Boys",
+        "year": 1966,
+        "duration_ms": 255400
+      },
+      {
+        "spotify_id": "63T7DJ1AFDD6Bn8VzG6JE8",
+        "title": "Paint It, Black",
+        "artist": "The Rolling Stones",
+        "year": 1966,
+        "duration_ms": 202266
+      },
+      {
+        "spotify_id": "7s25THrKz86DM225dOYwnr",
+        "title": "Respect",
+        "artist": "Aretha Franklin",
+        "year": 1967,
+        "duration_ms": 147600
+      },
+      {
+        "spotify_id": "0SugbmpLFwAPK0bHcv6I6D",
+        "title": "What a Wonderful World",
+        "artist": "Louis Armstrong",
+        "year": 1967,
+        "duration_ms": 138133
+      },
+      {
+        "spotify_id": "4Y4Gd3ty8uut6Qw43c7yJc",
+        "title": "(Sittin' On) The Dock of the Bay",
+        "artist": "Otis Redding",
+        "year": 1968,
+        "duration_ms": 166826
+      },
+      {
+        "spotify_id": "1eT2CjXwFXNx6oY5ydvzKU",
+        "title": "Hey Jude",
+        "artist": "The Beatles",
+        "year": 1968,
+        "duration_ms": 238854
+      },
+      {
+        "spotify_id": "4BP3uh0hFLFRb5cjsgLqDh",
+        "title": "Fortunate Son",
+        "artist": "Creedence Clearwater Revival",
+        "year": 1969,
+        "duration_ms": 140773
+      },
+      {
+        "spotify_id": "6dGnYIeXmHdcikdzNNDMm2",
+        "title": "Here Comes the Sun",
+        "artist": "The Beatles",
+        "year": 1969,
+        "duration_ms": 185733
+      },
+      {
+        "spotify_id": "3hwuHzRicnu6Ji9i1JLzor",
+        "title": "Paranoid",
+        "artist": "Black Sabbath",
+        "year": 1970,
+        "duration_ms": 168626
+      },
+      {
+        "spotify_id": "7iN1s7xHE4ifF5povM6A48",
+        "title": "Let It Be",
+        "artist": "The Beatles",
+        "year": 1970,
+        "duration_ms": 243026
+      },
+      {
+        "spotify_id": "7pKfPomDEeI4TPT6EOYjn9",
+        "title": "Imagine",
+        "artist": "John Lennon",
+        "year": 1971,
+        "duration_ms": 187866
+      },
+      {
+        "spotify_id": "5CQ30WqJwcep0pYcV4AMNc",
+        "title": "Stairway to Heaven",
+        "artist": "Led Zeppelin",
+        "year": 1971,
+        "duration_ms": 482830
+      },
+      {
+        "spotify_id": "3M8FzayQWtkvOhqMn2V4T2",
+        "title": "Lean on Me",
+        "artist": "Bill Withers",
+        "year": 1972,
+        "duration_ms": 258834
+      },
+      {
+        "spotify_id": "3gdewACMIVMEWVbyb8O9sY",
+        "title": "Rocket Man (I Think It's Going To Be A Long, Long Time)",
+        "artist": "Elton John",
+        "year": 1972,
+        "duration_ms": 281613
+      },
+      {
+        "spotify_id": "5Ih9gbqyxCzTJ43nuSuKnC",
+        "title": "Dream On",
+        "artist": "Aerosmith",
+        "year": 1973,
+        "duration_ms": 267600
+      },
+      {
+        "spotify_id": "2SpEHTbUuebeLkgs9QB7Ue",
+        "title": "Jolene",
+        "artist": "Dolly Parton",
+        "year": 1973,
+        "duration_ms": 163275
+      },
+      {
+        "spotify_id": "3Dy4REq8O09IlgiwuHQ3sk",
+        "title": "Waterloo",
+        "artist": "ABBA",
+        "year": 1974,
+        "duration_ms": 168960
+      },
+      {
+        "spotify_id": "4NzwgM69bvQU9b5pmL19Ei",
+        "title": "Sweet Home Alabama",
+        "artist": "Lynyrd Skynyrd",
+        "year": 1974,
+        "duration_ms": 284200
+      },
+      {
+        "spotify_id": "6mFkJmJqdDVQ1REhVfGgd1",
+        "title": "Wish You Were Here",
+        "artist": "Pink Floyd",
+        "year": 1975,
+        "duration_ms": 338466
+      },
+      {
+        "spotify_id": "4u7EnebtmKWzUH433cf5Qv",
+        "title": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "year": 1975,
+        "duration_ms": 354320
+      },
+      {
+        "spotify_id": "0GjEhVFGZW8afUYGChu3Rr",
+        "title": "Dancing Queen",
+        "artist": "ABBA",
+        "year": 1976,
+        "duration_ms": 230400
+      },
+      {
+        "spotify_id": "40riOy7x9W7GXjyGp4pjAv",
+        "title": "Hotel California",
+        "artist": "Eagles",
+        "year": 1976,
+        "duration_ms": 391376
+      },
+      {
+        "spotify_id": "7qK3JFriCqLorQivsJYG2X",
+        "title": "Stayin' Alive",
+        "artist": "Bee Gees",
+        "year": 1977,
+        "duration_ms": 283146
+      },
+      {
+        "spotify_id": "0ofHAoxe9vBkTCp2UQIavz",
+        "title": "Dreams",
+        "artist": "Fleetwood Mac",
+        "year": 1977,
+        "duration_ms": 257800
+      },
+      {
+        "spotify_id": "3kXoKlD84c6OmIcOLfrfEs",
+        "title": "September",
+        "artist": "Earth, Wind & Fire",
+        "year": 1978,
+        "duration_ms": 216022
+      },
+      {
+        "spotify_id": "2MtwLMtwLU17payh5C4fYG",
+        "title": "Y.M.C.A.",
+        "artist": "Village People",
+        "year": 1978,
+        "duration_ms": 307786
+      },
+      {
+        "spotify_id": "2zYzyRzz6pRmhPzyfMEC8s",
+        "title": "Highway to Hell",
+        "artist": "AC/DC",
+        "year": 1979,
+        "duration_ms": 208110
+      },
+      {
+        "spotify_id": "1NHWG8zxSEypSRF3UufrnO",
+        "title": "Don't Stop Me Now",
+        "artist": "Queen",
+        "year": 1979,
+        "duration_ms": 209391
+      },
+      {
+        "spotify_id": "08mG3Y1vljYA6bvDt4Wqkj",
+        "title": "Back in Black",
+        "artist": "AC/DC",
+        "year": 1980,
+        "duration_ms": 256000
+      },
+      {
+        "spotify_id": "1KPuohcXPmJYQfdyg9zKmR",
+        "title": "Another One Bites the Dust",
+        "artist": "Queen",
+        "year": 1980,
+        "duration_ms": 214653
+      },
+      {
+        "spotify_id": "77NNZQSqzLNqh2A9JhLRkg",
+        "title": "Don't Stop Believin'",
+        "artist": "Journey",
+        "year": 1981,
+        "duration_ms": 248906
+      },
+      {
+        "spotify_id": "6mYXXXgFZZmk2mgejwSwdN",
+        "title": "In the Air Tonight",
+        "artist": "Phil Collins",
+        "year": 1981,
+        "duration_ms": 331053
+      },
+      {
+        "spotify_id": "7J1uxwnxfQLu4APicE5Rnj",
+        "title": "Billie Jean",
+        "artist": "Michael Jackson",
+        "year": 1982,
+        "duration_ms": 293802
+      },
+      {
+        "spotify_id": "2LlQb7Uoj1kKyGhlkBf9aC",
+        "title": "Thriller",
+        "artist": "Michael Jackson",
+        "year": 1982,
+        "duration_ms": 358807
+      },
+      {
+        "spotify_id": "2374M0fQpWi3dLnB54qaLX",
+        "title": "Africa",
+        "artist": "Toto",
+        "year": 1982,
+        "duration_ms": 295282
+      },
+      {
+        "spotify_id": "4y1LsJpmMti1PfRQV9AWWe",
+        "title": "Girls Just Want to Have Fun",
+        "artist": "Cyndi Lauper",
+        "year": 1983,
+        "duration_ms": 238120
+      },
+      {
+        "spotify_id": "5SzlOCnNzuOViRLWH0f3zW",
+        "title": "Every Breath You Take",
+        "artist": "The Police",
+        "year": 1983,
+        "duration_ms": 253920
+      },
+      {
+        "spotify_id": "1uvyZBs4IZYRebHIB1747m",
+        "title": "Purple Rain",
+        "artist": "Prince",
+        "year": 1984,
+        "duration_ms": 521866
+      },
+      {
+        "spotify_id": "0ikz6tENMONtK6qGkOrU3c",
+        "title": "Wake Me Up Before You Go-Go",
+        "artist": "Wham!",
+        "year": 1984,
+        "duration_ms": 231333
+      },
+      {
+        "spotify_id": "2WfaOiMkCvy7F5fcp2zZ8L",
+        "title": "Take On Me",
+        "artist": "a-ha",
+        "year": 1985,
+        "duration_ms": 225280
+      },
+      {
+        "spotify_id": "4RvWPyQ5RL0ao9LPZeSouE",
+        "title": "Everybody Wants to Rule the World",
+        "artist": "Tears for Fears",
+        "year": 1985,
+        "duration_ms": 251488
+      },
+      {
+        "spotify_id": "37ZJ0p5Jm13JPevGcx4SkF",
+        "title": "Livin' on a Prayer",
+        "artist": "Bon Jovi",
+        "year": 1986,
+        "duration_ms": 249293
+      },
+      {
+        "spotify_id": "7o2CTH4ctstm8TNelqjb51",
+        "title": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "year": 1987,
+        "duration_ms": 354520
+      },
+      {
+        "spotify_id": "4PTG3Z6ehGkBFwjybzWkR8",
+        "title": "Never Gonna Give You Up",
+        "artist": "Rick Astley",
+        "year": 1987,
+        "duration_ms": 213573
+      },
+      {
+        "spotify_id": "5YbgcwHjQhdT1BYQ4rxWlD",
+        "title": "Don't Worry, Be Happy",
+        "artist": "Bobby McFerrin",
+        "year": 1988,
+        "duration_ms": 292400
+      },
+      {
+        "spotify_id": "2M9ro2krNb7nr7HSprkEgo",
+        "title": "Fast Car",
+        "artist": "Tracy Chapman",
+        "year": 1988,
+        "duration_ms": 296800
+      },
+      {
+        "spotify_id": "2v7ywbUzCgcVohHaKUcacV",
+        "title": "Like a Prayer",
+        "artist": "Madonna",
+        "year": 1989,
+        "duration_ms": 340866
+      },
+      {
+        "spotify_id": "1NCuYqMc8hKMb4cpNTcJbD",
+        "title": "Another Day in Paradise",
+        "artist": "Phil Collins",
+        "year": 1989,
+        "duration_ms": 322133
+      },
+      {
+        "spotify_id": "57bgtoPSgt236HzfBOd8kj",
+        "title": "Thunderstruck",
+        "artist": "AC/DC",
+        "year": 1990,
+        "duration_ms": 292333
+      },
+      {
+        "spotify_id": "1JekRMGQ8iN4G1AAdh0SBa",
+        "title": "Enjoy the Silence",
+        "artist": "Depeche Mode",
+        "year": 1990,
+        "duration_ms": 372826
+      },
+      {
+        "spotify_id": "5ghIJDpPoe3CfHMGu71E6T",
+        "title": "Smells Like Teen Spirit",
+        "artist": "Nirvana",
+        "year": 1991,
+        "duration_ms": 301920
+      },
+      {
+        "spotify_id": "31AOj9sFz2gM0O3hMARRBx",
+        "title": "Losing My Religion",
+        "artist": "R.E.M.",
+        "year": 1991,
+        "duration_ms": 268426
+      },
+      {
+        "spotify_id": "70LcF31zb1H0PyJoS1Sx1r",
+        "title": "Creep",
+        "artist": "Radiohead",
+        "year": 1992,
+        "duration_ms": 238640
+      },
+      {
+        "spotify_id": "4eHbdreAnSOrDDsFfc4Fpm",
+        "title": "I Will Always Love You",
+        "artist": "Whitney Houston",
+        "year": 1992,
+        "duration_ms": 271093
+      },
+      {
+        "spotify_id": "0jWgAnTrNZmOGmqgvHhZEm",
+        "title": "What's Up?",
+        "artist": "4 Non Blondes",
+        "year": 1993,
+        "duration_ms": 295533
+      },
+      {
+        "spotify_id": "7JkZ2hQdDonRURJjlMuh8q",
+        "title": "What Is Love",
+        "artist": "Haddaway",
+        "year": 1993,
+        "duration_ms": 270373
+      },
+      {
+        "spotify_id": "6L89mwZXSOwYl76YXfX13s",
+        "title": "Basket Case",
+        "artist": "Green Day",
+        "year": 1994,
+        "duration_ms": 181533
+      },
+      {
+        "spotify_id": "49wOjOkS4pBK3PQnPnNYjb",
+        "title": "Zombie",
+        "artist": "The Cranberries",
+        "year": 1994,
+        "duration_ms": 307520
+      },
+      {
+        "spotify_id": "1DIXPcTDzTj8ZMHt3PDt8p",
+        "title": "Gangsta's Paradise",
+        "artist": "Coolio",
+        "year": 1995,
+        "duration_ms": 240693
+      },
+      {
+        "spotify_id": "7ygpwy2qP3NbrxVkHvUhXY",
+        "title": "Wonderwall",
+        "artist": "Oasis",
+        "year": 1995,
+        "duration_ms": 258773
+      },
+      {
+        "spotify_id": "0JhxhPDdjrqfnfpBFqyLDX",
+        "title": "Don't Speak",
+        "artist": "No Doubt",
+        "year": 1996,
+        "duration_ms": 262746
+      },
+      {
+        "spotify_id": "7qpvLstF3L1UgyEDBV4pjx",
+        "title": "Wannabe",
+        "artist": "Spice Girls",
+        "year": 1996,
+        "duration_ms": 176480
+      },
+      {
+        "spotify_id": "33LC84JgLvK2KuW43MfaNq",
+        "title": "My Heart Will Go On",
+        "artist": "Céline Dion",
+        "year": 1997,
+        "duration_ms": 280000
+      },
+      {
+        "spotify_id": "1WYEDcS7WGjv0rG7rmMX3o",
+        "title": "Bitter Sweet Symphony",
+        "artist": "The Verve",
+        "year": 1997,
+        "duration_ms": 359546
+      },
+      {
+        "spotify_id": "3MjUtNVVq3C8Fn0MP3zhXa",
+        "title": "...Baby One More Time",
+        "artist": "Britney Spears",
+        "year": 1998,
+        "duration_ms": 211066
+      },
+      {
+        "spotify_id": "2goLsvvODILDzeeiT4dAoR",
+        "title": "Believe",
+        "artist": "Cher",
+        "year": 1998,
+        "duration_ms": 239026
+      },
+      {
+        "spotify_id": "47BBI51FKFwOMlIiX6m8ya",
+        "title": "I Want It That Way",
+        "artist": "Backstreet Boys",
+        "year": 1999,
+        "duration_ms": 213306
+      },
+      {
+        "spotify_id": "34KTEhpPjq6IAgQg2yzJAL",
+        "title": "Californication",
+        "artist": "Red Hot Chili Peppers",
+        "year": 1999,
+        "duration_ms": 329733
+      },
+      {
+        "spotify_id": "3e0wYnFxkqinmtXebYPMSt",
+        "title": "Yellow",
+        "artist": "Coldplay",
+        "year": 2000,
+        "duration_ms": 266773
+      },
+      {
+        "spotify_id": "60a0Rd6pjrkxjPbaKzXjfq",
+        "title": "In the End",
+        "artist": "Linkin Park",
+        "year": 2000,
+        "duration_ms": 216880
+      },
+      {
+        "spotify_id": "0KQx6HOpJueiSkztcS0r7D",
+        "title": "Fallin'",
+        "artist": "Alicia Keys",
+        "year": 2001,
+        "duration_ms": 210200
+      },
+      {
+        "spotify_id": "2lnzGkdtDj5mtlcOW2yRtG",
+        "title": "Whenever, Wherever",
+        "artist": "Shakira",
+        "year": 2001,
+        "duration_ms": 196160
+      },
+      {
+        "spotify_id": "5xEM5hIgJ1jjgcEBfpkt2F",
+        "title": "Complicated",
+        "artist": "Avril Lavigne",
+        "year": 2002,
+        "duration_ms": 244506
+      },
+      {
+        "spotify_id": "5Z01UMMf7V1o0MzF86s6WJ",
+        "title": "Lose Yourself",
+        "artist": "Eminem",
+        "year": 2002,
+        "duration_ms": 326466
+      },
+      {
+        "spotify_id": "2PpruBYCo4H7WOBJ7Q2EwM",
+        "title": "Hey Ya!",
+        "artist": "Outkast",
+        "year": 2003,
+        "duration_ms": 235213
+      },
+      {
+        "spotify_id": "3dPQuX8Gs42Y7b454ybpMR",
+        "title": "Seven Nation Army",
+        "artist": "The White Stripes",
+        "year": 2003,
+        "duration_ms": 232106
+      },
+      {
+        "spotify_id": "003vvx7Niy0yvhvHt4a68B",
+        "title": "Mr. Brightside",
+        "artist": "The Killers",
+        "year": 2004,
+        "duration_ms": 222973
+      },
+      {
+        "spotify_id": "5rb9QrpfcKFHM1EUbSIurX",
+        "title": "Yeah!",
+        "artist": "Usher, Lil Jon, Ludacris",
+        "year": 2004,
+        "duration_ms": 250373
+      },
+      {
+        "spotify_id": "0d28khcov6AiegSCpG5TuT",
+        "title": "Feel Good Inc.",
+        "artist": "Gorillaz",
+        "year": 2005,
+        "duration_ms": 222640
+      },
+      {
+        "spotify_id": "3850dYVgOFIXJh5U4BFEWH",
+        "title": "Hung Up",
+        "artist": "Madonna",
+        "year": 2005,
+        "duration_ms": 337733
+      },
+      {
+        "spotify_id": "1L5tZi0izXsi5Kk5OJf4W0",
+        "title": "Rehab",
+        "artist": "Amy Winehouse",
+        "year": 2006,
+        "duration_ms": 213760
+      },
+      {
+        "spotify_id": "3d0WouFnFmr0K3kjeza3fF",
+        "title": "Hips Don't Lie",
+        "artist": "Shakira, Wyclef Jean",
+        "year": 2006,
+        "duration_ms": 220360
+      },
+      {
+        "spotify_id": "0j2T0R9dR9qdJYsB7ciXhf",
+        "title": "Stronger",
+        "artist": "Kanye West",
+        "year": 2007,
+        "duration_ms": 311866
+      },
+      {
+        "spotify_id": "49FYlytm3dAAraYgpoJZux",
+        "title": "Umbrella",
+        "artist": "Rihanna, JAY-Z",
+        "year": 2007,
+        "duration_ms": 275986
+      },
+      {
+        "spotify_id": "1mea3bSkSGXuIRvnydlB5b",
+        "title": "Viva La Vida",
+        "artist": "Coldplay",
+        "year": 2008,
+        "duration_ms": 242373
+      },
+      {
+        "spotify_id": "5R8dQOPq8haW94K7mgERlO",
+        "title": "Poker Face",
+        "artist": "Lady Gaga",
+        "year": 2008,
+        "duration_ms": 237200
+      },
+      {
+        "spotify_id": "4kLLWz7srcuLKA7Et40PQR",
+        "title": "I Gotta Feeling",
+        "artist": "Black Eyed Peas",
+        "year": 2009,
+        "duration_ms": 289133
+      },
+      {
+        "spotify_id": "3E7dfMvvCLUddWissuqMwr",
+        "title": "Party In The U.S.A.",
+        "artist": "Miley Cyrus",
+        "year": 2009,
+        "duration_ms": 202066
+      },
+      {
+        "spotify_id": "4OSBTYWVwsQhGLF9NHvIbR",
+        "title": "Rolling in the Deep",
+        "artist": "Adele",
+        "year": 2010,
+        "duration_ms": 228093
+      },
+      {
+        "spotify_id": "47Slg6LuqLaX0VodpSCvPt",
+        "title": "Just the Way You Are",
+        "artist": "Bruno Mars",
+        "year": 2010,
+        "duration_ms": 220734
+      },
+      {
+        "spotify_id": "1qDrWA6lyx8cLECdZE7TV7",
+        "title": "Somebody That I Used to Know",
+        "artist": "Gotye, Kimbra",
+        "year": 2011,
+        "duration_ms": 244884
+      },
+      {
+        "spotify_id": "6qn9YLKt13AGvpq9jfO8py",
+        "title": "We Found Love",
+        "artist": "Rihanna, Calvin Harris",
+        "year": 2011,
+        "duration_ms": 215226
+      },
+      {
+        "spotify_id": "20I6sIOMTCkB6w7ryavxtO",
+        "title": "Call Me Maybe",
+        "artist": "Carly Rae Jepsen",
+        "year": 2012,
+        "duration_ms": 193400
+      },
+      {
+        "spotify_id": "03UrZgTINDqvnUMbbIMhql",
+        "title": "Gangnam Style",
+        "artist": "PSY",
+        "year": 2012,
+        "duration_ms": 219493
+      },
+      {
+        "spotify_id": "0nrRP2bk19rLc0orkWPQk2",
+        "title": "Wake Me Up",
+        "artist": "Avicii",
+        "year": 2013,
+        "duration_ms": 247426
+      },
+      {
+        "spotify_id": "69kOkLUCkxIZYexIgSG8rq",
+        "title": "Get Lucky",
+        "artist": "Daft Punk, Pharrell Williams, Nile Rodgers",
+        "year": 2013,
+        "duration_ms": 369626
+      },
+      {
+        "spotify_id": "32OlwWuMpZ6b0aN2RZOeMS",
+        "title": "Uptown Funk",
+        "artist": "Mark Ronson, Bruno Mars",
+        "year": 2014,
+        "duration_ms": 269658
+      },
+      {
+        "spotify_id": "0cqRj7pUJDkTCEsJkx8snD",
+        "title": "Shake It Off",
+        "artist": "Taylor Swift",
+        "year": 2014,
+        "duration_ms": 219200
+      },
+      {
+        "spotify_id": "1Yk0cQdMLx5RzzFTYwmuld",
+        "title": "Hello",
+        "artist": "Adele",
+        "year": 2015,
+        "duration_ms": 295502
+      },
+      {
+        "spotify_id": "22VdIZQfgXJea34mQxlt81",
+        "title": "Can't Feel My Face",
+        "artist": "The Weeknd",
+        "year": 2015,
+        "duration_ms": 213520
+      },
+      {
+        "spotify_id": "1zi7xx7UVEFkmKfv06H8x0",
+        "title": "One Dance",
+        "artist": "Drake, Wizkid, Kyla",
+        "year": 2016,
+        "duration_ms": 173986
+      },
+      {
+        "spotify_id": "6JV2JOEocMgcZxYSZelKcc",
+        "title": "CAN'T STOP THE FEELING!",
+        "artist": "Justin Timberlake",
+        "year": 2016,
+        "duration_ms": 236001
+      },
+      {
+        "spotify_id": "7qiZfU4dY1lWllzX7mPBI3",
+        "title": "Shape of You",
+        "artist": "Ed Sheeran",
+        "year": 2017,
+        "duration_ms": 233712
+      },
+      {
+        "spotify_id": "6habFhsOp2NvshLv26DqMb",
+        "title": "Despacito",
+        "artist": "Luis Fonsi, Daddy Yankee",
+        "year": 2017,
+        "duration_ms": 229360
+      },
+      {
+        "spotify_id": "7ef4DlsgrMEH11cDZd32M6",
+        "title": "One Kiss",
+        "artist": "Calvin Harris, Dua Lipa",
+        "year": 2018,
+        "duration_ms": 214846
+      },
+      {
+        "spotify_id": "2VxeLyX666F8uXCJ0dZF8B",
+        "title": "Shallow",
+        "artist": "Lady Gaga, Bradley Cooper",
+        "year": 2018,
+        "duration_ms": 215733
+      },
+      {
+        "spotify_id": "2Fxmhks0bxGSBdJ92vM42m",
+        "title": "bad guy",
+        "artist": "Billie Eilish",
+        "year": 2019,
+        "duration_ms": 194087
+      },
+      {
+        "spotify_id": "0VjIjW4GlUZAMYd2vXMi3b",
+        "title": "Blinding Lights",
+        "artist": "The Weeknd",
+        "year": 2019,
+        "duration_ms": 200040
+      },
+      {
+        "spotify_id": "5QDLhrAOJJdNAmCTJ8xMyW",
+        "title": "Dynamite",
+        "artist": "BTS",
+        "year": 2020,
+        "duration_ms": 199053
+      },
+      {
+        "spotify_id": "5nujrmhLynf4yMoMtj8AQF",
+        "title": "Levitating",
+        "artist": "Dua Lipa",
+        "year": 2020,
+        "duration_ms": 203064
+      },
+      {
+        "spotify_id": "3USxtqRwSYz57Ewm6wWRMp",
+        "title": "Heat Waves",
+        "artist": "Glass Animals",
+        "year": 2020,
+        "duration_ms": 238805
+      },
+      {
+        "spotify_id": "6zSpb8dQRaw0M1dK8PBwQz",
+        "title": "Cold Heart - PNAU Remix",
+        "artist": "Elton John, Dua Lipa",
+        "year": 2021,
+        "duration_ms": 202735
+      },
+      {
+        "spotify_id": "4ml4WlnHDEpOK8HRVYTCWf",
+        "title": "drivers license",
+        "artist": "Olivia Rodrigo",
+        "year": 2021,
+        "duration_ms": 242013
+      },
+      {
+        "spotify_id": "5HCyWlXZPP0y6Gqq8TgA20",
+        "title": "STAY",
+        "artist": "The Kid LAROI, Justin Bieber",
+        "year": 2021,
+        "duration_ms": 141805
+      },
+      {
+        "spotify_id": "4Dvkj6JhhA12EX05fT7y2e",
+        "title": "As It Was",
+        "artist": "Harry Styles",
+        "year": 2022,
+        "duration_ms": 167303
+      },
+      {
+        "spotify_id": "3nqQXoyQOWXiESFLlDF1hG",
+        "title": "Unholy",
+        "artist": "Sam Smith, Kim Petras",
+        "year": 2022,
+        "duration_ms": 156943
+      },
+      {
+        "spotify_id": "0V3wPSX9ygBnCm8psDIegu",
+        "title": "Anti-Hero",
+        "artist": "Taylor Swift",
+        "year": 2022,
+        "duration_ms": 200690
+      },
+      {
+        "spotify_id": "1vYXt7VSjH9JIM5oRRo7vA",
+        "title": "Dance The Night",
+        "artist": "Dua Lipa",
+        "year": 2023,
+        "duration_ms": 176579
+      },
+      {
+        "spotify_id": "7DSAEUvxU8FajXtRloy8M0",
+        "title": "Flowers",
+        "artist": "Miley Cyrus",
+        "year": 2023,
+        "duration_ms": 200600
+      },
+      {
+        "spotify_id": "3rUGC1vUpkDG9CZFHMur1t",
+        "title": "greedy",
+        "artist": "Tate McRae",
+        "year": 2023,
+        "duration_ms": 131872
+      },
+      {
+        "spotify_id": "2plbrEY59IikOBgBGLjaoe",
+        "title": "Die With A Smile",
+        "artist": "Lady Gaga, Bruno Mars",
+        "year": 2024,
+        "duration_ms": 251667
+      },
+      {
+        "spotify_id": "5vNRhkKd0yEAg8suGBpjeY",
+        "title": "APT.",
+        "artist": "ROSÉ, Bruno Mars",
+        "year": 2024,
+        "duration_ms": 169917
+      },
+      {
+        "spotify_id": "2qSkIjg1o9h3YT9RAgYN75",
+        "title": "Espresso",
+        "artist": "Sabrina Carpenter",
+        "year": 2024,
+        "duration_ms": 175459
+      },
+      {
+        "spotify_id": "0M6rjvWWDooFwiAClgdoOI",
+        "title": "Ordinary",
+        "artist": "Alex Warren",
+        "year": 2025,
+        "duration_ms": 186964
+      },
+      {
+        "spotify_id": "3sK8wGT43QFpWrvNQsrQya",
+        "title": "DtMF",
+        "artist": "Bad Bunny",
+        "year": 2025,
+        "duration_ms": 237117
+      },
+      {
+        "spotify_id": "2LHNTC9QZxsL3nWpt8iaSR",
+        "title": "Abracadabra",
+        "artist": "Lady Gaga",
+        "year": 2025,
+        "duration_ms": 223398
+      },
+      {
+        "spotify_id": "12bYYQaLqHliSXvRIYlq8G",
+        "title": "I Just Might",
+        "artist": "Bruno Mars",
+        "year": 2026,
+        "duration_ms": 212973
+      },
+      {
+        "spotify_id": "45Z3m6yazmAi4jZuW0tzW0",
+        "title": "Aperture",
+        "artist": "Harry Styles",
+        "year": 2026,
+        "duration_ms": 311733
+      }
+    ]
   },
   {
-    "id": "37i9dQZF1DXbTxeAdrVG2l",
-    "name": "All Out 90s",
-    "category": "Dekady",
-    "description": "Klasyki popu, rocka i dance z lat 90."
+    "id": "local_polish_classics",
+    "name": "Polskie Klasyki i Hity (1963–2026)",
+    "category": "Lokalna • Polska",
+    "description": "Wbudowana lista 96 polskich klasyków i przebojów z lat 1963–2026 (10–15 na dekadę) z oryginalnymi latami wydania — działa bez limitów Spotify Dev Mode.",
+    "tracks": [
+      {
+        "spotify_id": "7o9kxz7RRZVtTKj0gHOwss",
+        "title": "Chłopiec z gitarą",
+        "artist": "Karin Stanek",
+        "year": 1963,
+        "duration_ms": 164826
+      },
+      {
+        "spotify_id": "4J7Hiscxz5qGYLSwRkl8Pr",
+        "title": "Czy mnie jeszcze pamiętasz?",
+        "artist": "Czesław Niemen",
+        "year": 1964,
+        "duration_ms": 207666
+      },
+      {
+        "spotify_id": "64PrlRNzKDm3de49MMzPMl",
+        "title": "Historia jednej znajomości",
+        "artist": "Czerwone Gitary",
+        "year": 1965,
+        "duration_ms": 179500
+      },
+      {
+        "spotify_id": "4BLSrkVbRZGb9uKB420hAc",
+        "title": "Sen o Warszawie",
+        "artist": "Czesław Niemen",
+        "year": 1966,
+        "duration_ms": 160546
+      },
+      {
+        "spotify_id": "6edKYktrjHFfTh0SB3O76j",
+        "title": "Dziwny jest ten świat",
+        "artist": "Czesław Niemen",
+        "year": 1967,
+        "duration_ms": 217853
+      },
+      {
+        "spotify_id": "7px52wmfFsGhRtlgHIRQAT",
+        "title": "Jesteśmy na wczasach",
+        "artist": "Wojciech Młynarski",
+        "year": 1967,
+        "duration_ms": 307826
+      },
+      {
+        "spotify_id": "1ZEkgm4t0wpvXcWRvNectM",
+        "title": "Takie ładne oczy",
+        "artist": "Czerwone Gitary",
+        "year": 1968,
+        "duration_ms": 146226
+      },
+      {
+        "spotify_id": "0IEQ4nBq2G3JbrrfQzi1dl",
+        "title": "Wszystko mi mówi, że mnie ktoś pokochał",
+        "artist": "Skaldowie",
+        "year": 1968,
+        "duration_ms": 134226
+      },
+      {
+        "spotify_id": "4xdzAOB3baQ8VmPJ8cf3ij",
+        "title": "Gdybyś kochał, hej!",
+        "artist": "Breakout",
+        "year": 1969,
+        "duration_ms": 188760
+      },
+      {
+        "spotify_id": "7CuUAXRcEzEJmgPEioUkGr",
+        "title": "Prześliczna wiolonczelistka",
+        "artist": "Skaldowie",
+        "year": 1969,
+        "duration_ms": 187426
+      },
+      {
+        "spotify_id": "34BMY6d2POkFLERCJPOrlS",
+        "title": "Będziesz moją panią",
+        "artist": "Marek Grechuta",
+        "year": 1970,
+        "duration_ms": 104733
+      },
+      {
+        "spotify_id": "1OrQTsLlcOJRM27CAj0AGd",
+        "title": "Dni, których nie znamy",
+        "artist": "Marek Grechuta",
+        "year": 1971,
+        "duration_ms": 295600
+      },
+      {
+        "spotify_id": "2pP77mRV3IuLBRghoIVUCh",
+        "title": "Chodź, pomaluj mój świat",
+        "artist": "2 plus 1",
+        "year": 1972,
+        "duration_ms": 183026
+      },
+      {
+        "spotify_id": "2v2G6TYGCLb0tf8r9nM23z",
+        "title": "Małgośka",
+        "artist": "Maryla Rodowicz",
+        "year": 1973,
+        "duration_ms": 259786
+      },
+      {
+        "spotify_id": "0Z64VYDXM5lVZziPJHEd9L",
+        "title": "Tyle słońca w całym mieście",
+        "artist": "Anna Jantar",
+        "year": 1974,
+        "duration_ms": 190080
+      },
+      {
+        "spotify_id": "2bZNtln9zDyeRt0uWU1JQq",
+        "title": "Ciągle pada",
+        "artist": "Czerwone Gitary",
+        "year": 1974,
+        "duration_ms": 225213
+      },
+      {
+        "spotify_id": "22bJ7lVt4BdW4zqZK673JS",
+        "title": "Kawiarenki",
+        "artist": "Irena Jarocka",
+        "year": 1975,
+        "duration_ms": 288286
+      },
+      {
+        "spotify_id": "2YIZgMk9m41RZC6gspLL6f",
+        "title": "Byle było tak",
+        "artist": "Krzysztof Krawczyk",
+        "year": 1976,
+        "duration_ms": 217146
+      },
+      {
+        "spotify_id": "7gCrCKjlB10ITK1T5Xp90O",
+        "title": "Parostatek",
+        "artist": "Krzysztof Krawczyk",
+        "year": 1977,
+        "duration_ms": 172573
+      },
+      {
+        "spotify_id": "3JTf6KvrX9VYwIxKXX3yST",
+        "title": "Windą do nieba",
+        "artist": "2 plus 1",
+        "year": 1978,
+        "duration_ms": 268666
+      },
+      {
+        "spotify_id": "4Wm4rtJTkXIGOIWrEvTtzN",
+        "title": "Zacznij od Bacha",
+        "artist": "Zbigniew Wodecki",
+        "year": 1978,
+        "duration_ms": 263626
+      },
+      {
+        "spotify_id": "6qBBQTa27IJAsz3nGxTm7p",
+        "title": "Nic nie może wiecznie trwać",
+        "artist": "Anna Jantar",
+        "year": 1979,
+        "duration_ms": 230306
+      },
+      {
+        "spotify_id": "0EauD1ypehCUFYIVyZLy2i",
+        "title": "Boskie Buenos",
+        "artist": "Maanam",
+        "year": 1980,
+        "duration_ms": 205880
+      },
+      {
+        "spotify_id": "0SQx1rzFdxMDRRecifKZ2u",
+        "title": "Nie płacz Ewka",
+        "artist": "Perfect",
+        "year": 1981,
+        "duration_ms": 342000
+      },
+      {
+        "spotify_id": "55dWbx9siuMTNMsIgCtBjl",
+        "title": "Za ostatni grosz",
+        "artist": "Budka Suflera",
+        "year": 1982,
+        "duration_ms": 290013
+      },
+      {
+        "spotify_id": "68oEr8XOWURWoheb2VatZi",
+        "title": "Autobiografia",
+        "artist": "Perfect",
+        "year": 1982,
+        "duration_ms": 275280
+      },
+      {
+        "spotify_id": "5LNZBlXBIZVTMDEuLOTTta",
+        "title": "Biała flaga",
+        "artist": "Republika",
+        "year": 1982,
+        "duration_ms": 273946
+      },
+      {
+        "spotify_id": "2ViBbCUGyqrs60f3GIpDbq",
+        "title": "Mniej niż zero",
+        "artist": "Lady Pank",
+        "year": 1983,
+        "duration_ms": 238866
+      },
+      {
+        "spotify_id": "4FLlgvEWdbAasguGfMKu49",
+        "title": "Szklana pogoda",
+        "artist": "Lombard",
+        "year": 1983,
+        "duration_ms": 253155
+      },
+      {
+        "spotify_id": "4itxKC1nLYQ8H4e2ejj1E3",
+        "title": "Dmuchawce, latawce, wiatr",
+        "artist": "Urszula",
+        "year": 1983,
+        "duration_ms": 326706
+      },
+      {
+        "spotify_id": "4ESWdcgl1TfEIW5hmCHnkN",
+        "title": "Skóra",
+        "artist": "Aya RL",
+        "year": 1984,
+        "duration_ms": 276466
+      },
+      {
+        "spotify_id": "3c0hQgk0PysO99s5KfRETu",
+        "title": "Słodkiego miłego życia",
+        "artist": "Kombi",
+        "year": 1984,
+        "duration_ms": 305346
+      },
+      {
+        "spotify_id": "4FJZ2HZ5xiwpFVXDQWhZJa",
+        "title": "Whisky",
+        "artist": "Dżem",
+        "year": 1985,
+        "duration_ms": 639186
+      },
+      {
+        "spotify_id": "1PkbHw9EgJOPMYhgfHLPnJ",
+        "title": "Chałupy Welcome To",
+        "artist": "Zbigniew Wodecki",
+        "year": 1985,
+        "duration_ms": 205866
+      },
+      {
+        "spotify_id": "0N0r62IoDRVFTUqh52PZz7",
+        "title": "Mówię Ci, że...",
+        "artist": "Tilt",
+        "year": 1986,
+        "duration_ms": 182133
+      },
+      {
+        "spotify_id": "35OPPx2E4yg8ZjCavn6kMF",
+        "title": "Byłaś serca biciem",
+        "artist": "Andrzej Zaucha",
+        "year": 1988,
+        "duration_ms": 266426
+      },
+      {
+        "spotify_id": "3mFRiJ6c2XXkd0Hd9qWP46",
+        "title": "Arahja",
+        "artist": "Kult",
+        "year": 1988,
+        "duration_ms": 220013
+      },
+      {
+        "spotify_id": "3QdHnADl1gJHrbGlpWdMax",
+        "title": "Biała armia",
+        "artist": "Bajm",
+        "year": 1990,
+        "duration_ms": 274800
+      },
+      {
+        "spotify_id": "1f3C0tSFKsjcflvMCa3X27",
+        "title": "Zawsze tam gdzie ty",
+        "artist": "Lady Pank",
+        "year": 1990,
+        "duration_ms": 258586
+      },
+      {
+        "spotify_id": "5lFmuFUZM6vF36fzjnJZSu",
+        "title": "Warszawa",
+        "artist": "T.Love",
+        "year": 1991,
+        "duration_ms": 252360
+      },
+      {
+        "spotify_id": "4c8ElBFDPpfhE6oq4XdnDm",
+        "title": "Son of the Blue Sky",
+        "artist": "Wilki",
+        "year": 1992,
+        "duration_ms": 247400
+      },
+      {
+        "spotify_id": "1yuX7XjM3l9Gz0grQwxDIl",
+        "title": "Teksański",
+        "artist": "Hey",
+        "year": 1993,
+        "duration_ms": 161760
+      },
+      {
+        "spotify_id": "5zuDr7y3zJXbWrGoxzXPGR",
+        "title": "To nie ja!",
+        "artist": "Edyta Górniak",
+        "year": 1994,
+        "duration_ms": 185186
+      },
+      {
+        "spotify_id": "4plBqnamzsWNuQimQu5Un0",
+        "title": "Zanim zrozumiesz",
+        "artist": "Varius Manx, Anita Lipnicka",
+        "year": 1994,
+        "duration_ms": 294490
+      },
+      {
+        "spotify_id": "4EbrkWbN93ZMN6bCiol0YX",
+        "title": "Ostatni",
+        "artist": "Edyta Bartosiewicz",
+        "year": 1995,
+        "duration_ms": 304666
+      },
+      {
+        "spotify_id": "1QlnHvufGIIZs2XjRXRHcF",
+        "title": "Makumba",
+        "artist": "Big Cyc",
+        "year": 1996,
+        "duration_ms": 199666
+      },
+      {
+        "spotify_id": "5KYzcKuuimNnS3jisUkA8G",
+        "title": "Kiedy powiem sobie dość",
+        "artist": "O.N.A.",
+        "year": 1996,
+        "duration_ms": 297525
+      },
+      {
+        "spotify_id": "2w0g3wLkzlGj9mW4QTk3yU",
+        "title": "Takie tango",
+        "artist": "Budka Suflera",
+        "year": 1997,
+        "duration_ms": 277733
+      },
+      {
+        "spotify_id": "40tVex0wO2mzBWlDO6wcj7",
+        "title": "Chłopaki nie płaczą",
+        "artist": "T.Love",
+        "year": 1997,
+        "duration_ms": 197893
+      },
+      {
+        "spotify_id": "318KZH2O4R003o3hL1aDqS",
+        "title": "Gdy nie ma dzieci",
+        "artist": "Kult",
+        "year": 1998,
+        "duration_ms": 177293
+      },
+      {
+        "spotify_id": "5qJxjjK0Oa82E2b10fSIyY",
+        "title": "Prawy do lewego",
+        "artist": "Kayah, Goran Bregović",
+        "year": 1999,
+        "duration_ms": 206640
+      },
+      {
+        "spotify_id": "5ytkHKps6RVVDFZwAqVDCB",
+        "title": "Długość dźwięku samotności",
+        "artist": "Myslovitz",
+        "year": 1999,
+        "duration_ms": 251053
+      },
+      {
+        "spotify_id": "0ETkRDuyDSI06f5qo5KkxU",
+        "title": "Czerwone korale",
+        "artist": "Brathanki",
+        "year": 2000,
+        "duration_ms": 212013
+      },
+      {
+        "spotify_id": "5efQj1lkGkkm4sxFHfHrLO",
+        "title": "Jestem Bogiem",
+        "artist": "Paktofonika",
+        "year": 2000,
+        "duration_ms": 202306
+      },
+      {
+        "spotify_id": "3ntFHnnjthR8F6xr42KXTC",
+        "title": "Powiedz",
+        "artist": "Ich Troje",
+        "year": 2001,
+        "duration_ms": 246800
+      },
+      {
+        "spotify_id": "0Yx12GKQAyGoBdFT5Jfjyl",
+        "title": "Agnieszka już dawno...",
+        "artist": "Łzy",
+        "year": 2001,
+        "duration_ms": 219506
+      },
+      {
+        "spotify_id": "0tYp769VZV49OoXWseVwJ2",
+        "title": "Bo jesteś Ty",
+        "artist": "Krzysztof Krawczyk",
+        "year": 2002,
+        "duration_ms": 190333
+      },
+      {
+        "spotify_id": "5B30jIcaGzKSRpQIxfKOXL",
+        "title": "Baśka",
+        "artist": "Wilki",
+        "year": 2002,
+        "duration_ms": 215400
+      },
+      {
+        "spotify_id": "0mgPSODZnhcfWgWRl7WP2x",
+        "title": "Żałuję",
+        "artist": "Ewelina Flinta",
+        "year": 2003,
+        "duration_ms": 213320
+      },
+      {
+        "spotify_id": "0KvWatgAJoo6FcPEztFyk5",
+        "title": "Pokolenie",
+        "artist": "Kombii",
+        "year": 2004,
+        "duration_ms": 257333
+      },
+      {
+        "spotify_id": "6pFLCv5IQ5TtSfYMKY1gq1",
+        "title": "Trudno tak",
+        "artist": "Krzysztof Krawczyk, Edyta Bartosiewicz",
+        "year": 2004,
+        "duration_ms": 263053
+      },
+      {
+        "spotify_id": "3snHSbZBRSETLEBXoU0fJl",
+        "title": "Znak pokoju",
+        "artist": "Virgin",
+        "year": 2005,
+        "duration_ms": 243226
+      },
+      {
+        "spotify_id": "5PBpq3I86As4bdxV4kyhDJ",
+        "title": "Trudno mi się przyznać",
+        "artist": "Ania Dąbrowska",
+        "year": 2006,
+        "duration_ms": 178080
+      },
+      {
+        "spotify_id": "43EA6WfNRligIsFL9Ui6pH",
+        "title": "A gdy jest już ciemno",
+        "artist": "Feel",
+        "year": 2007,
+        "duration_ms": 214093
+      },
+      {
+        "spotify_id": "3wRpnat6y5ZG1JfPCYgYE3",
+        "title": "W aucie",
+        "artist": "Sokół, Pono",
+        "year": 2007,
+        "duration_ms": 208093
+      },
+      {
+        "spotify_id": "5E9HMP6VfMIOjCLnDBG6FW",
+        "title": "Co z nami będzie",
+        "artist": "Sylwia Grzeszczak, Liber",
+        "year": 2008,
+        "duration_ms": 196706
+      },
+      {
+        "spotify_id": "48gGFK4XOnHJGEustPX0xH",
+        "title": "Cicho",
+        "artist": "Ewa Farna",
+        "year": 2009,
+        "duration_ms": 206106
+      },
+      {
+        "spotify_id": "6sQCEPC8thjfDokBA1TeMn",
+        "title": "Granda",
+        "artist": "Brodka",
+        "year": 2010,
+        "duration_ms": 211080
+      },
+      {
+        "spotify_id": "0Zsbt1EHAREOHKplOjDwgz",
+        "title": "Radio Hello",
+        "artist": "Enej",
+        "year": 2011,
+        "duration_ms": 220920
+      },
+      {
+        "spotify_id": "49ZeX1Mfls6dP6dm4OyWQP",
+        "title": "Małe rzeczy",
+        "artist": "Sylwia Grzeszczak",
+        "year": 2011,
+        "duration_ms": 197120
+      },
+      {
+        "spotify_id": "2z5YIxOSJg4iMK3DOk08Oy",
+        "title": "Cisza",
+        "artist": "Kamil Bednarek",
+        "year": 2012,
+        "duration_ms": 269626
+      },
+      {
+        "spotify_id": "2Wq2R59KXY8mW7sYGccrKA",
+        "title": "Ona tańczy dla mnie",
+        "artist": "Weekend",
+        "year": 2012,
+        "duration_ms": 237897
+      },
+      {
+        "spotify_id": "3v0fVON6z5CnRlle3SJZU1",
+        "title": "Trójkąty i kwadraty",
+        "artist": "Dawid Podsiadło",
+        "year": 2013,
+        "duration_ms": 243066
+      },
+      {
+        "spotify_id": "3bsxKpPB1rv80N8edDIZz8",
+        "title": "Bałkanica",
+        "artist": "Piersi",
+        "year": 2013,
+        "duration_ms": 190000
+      },
+      {
+        "spotify_id": "3bYeIH2rJT6boBuWM1kP6G",
+        "title": "Syreny",
+        "artist": "Artur Rojek",
+        "year": 2014,
+        "duration_ms": 216440
+      },
+      {
+        "spotify_id": "4Pslf0rV8BsQVYmXjdei37",
+        "title": "Zostań",
+        "artist": "Kortez",
+        "year": 2015,
+        "duration_ms": 246771
+      },
+      {
+        "spotify_id": "0EPiMawxXmdDWKjRbk8f97",
+        "title": "Następna stacja",
+        "artist": "Taco Hemingway",
+        "year": 2015,
+        "duration_ms": 251826
+      },
+      {
+        "spotify_id": "5JRUjWbnbgMskSqyX4pY9s",
+        "title": "Królowa łez",
+        "artist": "Agnieszka Chylińska",
+        "year": 2016,
+        "duration_ms": 266386
+      },
+      {
+        "spotify_id": "7meNfXvVQYkqD95KJYDqjO",
+        "title": "Miłość w Zakopanem",
+        "artist": "Sławomir",
+        "year": 2017,
+        "duration_ms": 225481
+      },
+      {
+        "spotify_id": "77vLpSAMNzeYL4EBeZxWqI",
+        "title": "Małomiasteczkowy",
+        "artist": "Dawid Podsiadło",
+        "year": 2018,
+        "duration_ms": 203253
+      },
+      {
+        "spotify_id": "5SPO91s5J85CAxHREvwj3b",
+        "title": "Początek",
+        "artist": "Męskie Granie Orkiestra",
+        "year": 2018,
+        "duration_ms": 236013
+      },
+      {
+        "spotify_id": "1Rn0B4zeGbcttEct0N1XpP",
+        "title": "Hej Hej!",
+        "artist": "Daria Zawiałow",
+        "year": 2019,
+        "duration_ms": 225880
+      },
+      {
+        "spotify_id": "4FD8J0l0Wrw5HdNV2Dj1ST",
+        "title": "BUBBLETEA",
+        "artist": "Quebonafide, Daria Zawiałow",
+        "year": 2020,
+        "duration_ms": 284000
+      },
+      {
+        "spotify_id": "0xwpK0H2aL5YxREvcNw4Pe",
+        "title": "Szampan",
+        "artist": "sanah",
+        "year": 2020,
+        "duration_ms": 200086
+      },
+      {
+        "spotify_id": "4A86mVVA7hwCfWa1O1tTce",
+        "title": "Kiss cam (podryw roku)",
+        "artist": "Mata",
+        "year": 2021,
+        "duration_ms": 177306
+      },
+      {
+        "spotify_id": "1xouSdUdd9NJsovTTRskow",
+        "title": "I Ciebie też, bardzo",
+        "artist": "Męskie Granie Orkiestra",
+        "year": 2021,
+        "duration_ms": 368765
+      },
+      {
+        "spotify_id": "2yxPqxHbj1L7vrCpHLtAcG",
+        "title": "Mori",
+        "artist": "Dawid Podsiadło",
+        "year": 2022,
+        "duration_ms": 194826
+      },
+      {
+        "spotify_id": "09oLypr5y21Yc63sYU59nt",
+        "title": "Ostatnia nadzieja",
+        "artist": "sanah, Dawid Podsiadło",
+        "year": 2022,
+        "duration_ms": 225767
+      },
+      {
+        "spotify_id": "5AaRBuYteJwl8qRU33Zo1K",
+        "title": "Wyglądasz idealnie",
+        "artist": "Skolim",
+        "year": 2022,
+        "duration_ms": 190445
+      },
+      {
+        "spotify_id": "313ltTAwsPe6Ez7BHqddQZ",
+        "title": "Supermoce",
+        "artist": "Męskie Granie Orkiestra",
+        "year": 2023,
+        "duration_ms": 360001
+      },
+      {
+        "spotify_id": "6ggmioMS1gYK0I5AAdv2NH",
+        "title": "Gelato",
+        "artist": "Taco Hemingway",
+        "year": 2023,
+        "duration_ms": 195526
+      },
+      {
+        "spotify_id": "4dbp2q4IPbDvmDlECn3Xii",
+        "title": "Szum",
+        "artist": "Kaśka Sochacka",
+        "year": 2024,
+        "duration_ms": 233578
+      },
+      {
+        "spotify_id": "1d718gwJbujwNO9x9BzNfc",
+        "title": "KOCHASZ?",
+        "artist": "Sobel, francis, Deemz",
+        "year": 2024,
+        "duration_ms": 152386
+      },
+      {
+        "spotify_id": "2lP3giXo6YaN6z1kcwMYnu",
+        "title": "Pach Pach",
+        "artist": "Majki, Major SPZ",
+        "year": 2025,
+        "duration_ms": 115862
+      },
+      {
+        "spotify_id": "5tCxCYuFA57AhVtHqxP7kr",
+        "title": "KAMIKAZE",
+        "artist": "Mata, Skolim, Khaid",
+        "year": 2025,
+        "duration_ms": 182850
+      },
+      {
+        "spotify_id": "6j4nfXExK8qIqDJPu5Bs8U",
+        "title": "fantazje",
+        "artist": "MIÜ, Pezet, Bedoes 2115",
+        "year": 2026,
+        "duration_ms": 172000
+      }
+    ]
   },
   {
-    "id": "37i9dQZF1DX4o1oenSJRJd",
-    "name": "All Out 2000s",
-    "category": "Dekady",
-    "description": "Hity pierwszej dekady XXI wieku."
-  },
-  {
-    "id": "37i9dQZF1DX5Ejj0EkURtP",
-    "name": "All Out 2010s",
-    "category": "Dekady",
-    "description": "Najpopularniejsze utwory lat 2010–2019."
-  },
-  {
-    "id": "37i9dQZF1DXcBWIGoYBM5M",
-    "name": "Today's Top Hits",
-    "category": "Współczesne",
-    "description": "Najnowsze światowe hity z ostatnich lat."
-  },
-  {
-    "id": "37i9dQZF1DWXJnyndhASBe",
-    "name": "Polskie Przeboje Wszech Czasów",
-    "category": "Polskie",
-    "description": "Przekrój najbardziej znanych polskich piosenek."
+    "id": "local_world_and_polish_mix",
+    "name": "Mix: Światowe + Polskie Klasyki (1960–2026)",
+    "category": "Lokalna • Mix",
+    "description": "Tryb łączony: wszystkie 236 światowych i polskich hitów z lat 1960–2026 w jednej talii — bez duplikatów i bez limitów Spotify Dev Mode.",
+    "combine_ids": [
+      "local_greatest_hits",
+      "local_polish_classics"
+    ]
   }
 ]

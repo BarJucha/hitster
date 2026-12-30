@@ -2,13 +2,18 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Any, Protocol
 from urllib.parse import urlencode
 
 import httpx
 
-from hitster.domain.exceptions import SpotifyApiError, SpotifyAuthError
+from hitster.domain.exceptions import (
+    SpotifyApiError,
+    SpotifyAuthError,
+    SpotifyTrackUnplayableError,
+)
 from hitster.domain.models import TrackCard
 from hitster.domain.types import SpotifyDeviceId, SpotifyPlaylistId, SpotifyUri
 from hitster.settings import AppSettings
@@ -72,6 +77,14 @@ class SpotifyClientProtocol(Protocol):
         *,
         device_id: SpotifyDeviceId | None = None,
     ) -> None: ...
+
+    async def find_playable_track_uri(
+        self,
+        access_token: str,
+        *,
+        title: str,
+        artist: str,
+    ) -> SpotifyUri | None: ...
 
 
 class SpotifyApiClient:
@@ -283,26 +296,79 @@ class SpotifyApiClient:
         track_uri: SpotifyUri,
         position_ms: int,
     ) -> None:
+        headers = self._bearer_headers(access_token)
+        play_payload = {"uris": [track_uri], "position_ms": position_ms}
+
         response = await self._http.put(
             f"{SPOTIFY_API_BASE_URL}/me/player/play",
             params={"device_id": device_id},
-            headers=self._bearer_headers(access_token),
-            json={
-                "uris": [track_uri],
-                "position_ms": position_ms,
-            },
+            headers=headers,
+            json=play_payload,
         )
+
+        # If Spotify rejected playback because the browser SDK device wasn't active yet,
+        # transfer playback to `device_id` and retry once.
+        if response.status_code in (403, 404):
+            logger.warning(
+                "Spotify play returned HTTP %s (%s) for %s — transferring device and retrying",
+                response.status_code,
+                response.text[:300],
+                track_uri,
+            )
+            await self._http.put(
+                f"{SPOTIFY_API_BASE_URL}/me/player",
+                headers=headers,
+                json={"device_ids": [device_id], "play": False},
+            )
+            await asyncio.sleep(0.25)
+            response = await self._http.put(
+                f"{SPOTIFY_API_BASE_URL}/me/player/play",
+                params={"device_id": device_id},
+                headers=headers,
+                json=play_payload,
+            )
+
         if response.status_code == 401:
             raise SpotifyAuthError("Token dostępu Spotify wygasł.")
         if response.status_code == 404:
+            detail = self._extract_spotify_error_detail(response)
             raise SpotifyApiError(
-                "Odtwarzacz w przeglądarce nie jest jeszcze aktywny w Spotify. "
-                "Odśwież odtwarzacz lub poczekaj chwilę na połączenie SDK."
+                "Odtwarzacz w przeglądarce nie jest aktywny w Spotify "
+                f"(HTTP 404{detail}). Odśwież stronę i spróbuj ponownie."
             )
         if response.status_code >= 400:
-            raise SpotifyApiError(
-                f"Spotify odmówiło uruchomienia odtwarzania (HTTP {response.status_code})."
+            logger.warning(
+                "Spotify play failed with HTTP %s for %s: %s",
+                response.status_code,
+                track_uri,
+                response.text[:300],
             )
+            detail = self._extract_spotify_error_detail(response)
+            if response.status_code == 403 and "Restriction violated" in response.text:
+                raise SpotifyTrackUnplayableError(
+                    f"Utwór {track_uri} jest niedostępny do odtworzenia w Twoim regionie "
+                    f"(HTTP 403{detail})."
+                )
+            raise SpotifyApiError(
+                f"Spotify odmówiło uruchomienia odtwarzania (HTTP {response.status_code}{detail})."
+            )
+
+    @staticmethod
+    def _extract_spotify_error_detail(response: httpx.Response) -> str:
+        try:
+            body = response.json()
+            err = body.get("error") if isinstance(body, dict) else None
+            if isinstance(err, dict):
+                parts = [
+                    str(err[k])
+                    for k in ("reason", "message")
+                    if err.get(k)
+                ]
+                if parts:
+                    return f": {' — '.join(parts)}"
+        except Exception:
+            pass
+        return ""
 
     async def pause_playback(
         self,
@@ -327,6 +393,45 @@ class SpotifyApiClient:
             raise SpotifyApiError(
                 f"Nie udało się zatrzymać odtwarzania Spotify (HTTP {response.status_code})."
             )
+
+    async def find_playable_track_uri(
+        self,
+        access_token: str,
+        *,
+        title: str,
+        artist: str,
+    ) -> SpotifyUri | None:
+        """Look up a region-playable Spotify track URI in the user's market via /v1/search."""
+        primary_artist = artist.split(",")[0].strip()
+        query = f'track:"{title}" artist:"{primary_artist}"'
+        try:
+            data = await self._get_json(
+                "/search",
+                access_token=access_token,
+                params={
+                    "q": query,
+                    "type": "track",
+                    "market": "from_token",
+                    "limit": 5,
+                },
+            )
+        except SpotifyApiError:
+            return None
+
+        tracks_block = data.get("tracks")
+        items = tracks_block.get("items") if isinstance(tracks_block, dict) else None
+        if not isinstance(items, list):
+            return None
+
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            if item.get("is_playable") is False:
+                continue
+            uri = item.get("uri")
+            if isinstance(uri, str) and uri.startswith("spotify:track:"):
+                return uri
+        return None
 
     async def _get_json(
         self,

@@ -25,6 +25,7 @@ export interface TimelineSlotProps {
   readonly activePlayerColor: HexColor;
   readonly isSelectedByActivePlayer: boolean;
   readonly challengerPlayer: PlayerState | null;
+  readonly isSelectedChallenger: boolean;
   readonly isWinningSlot: boolean;
   readonly canAcceptMysteryCard: boolean;
   readonly canAcceptChallengeToken: boolean;
@@ -32,6 +33,9 @@ export interface TimelineSlotProps {
   readonly onPlaceMysteryCard: (slotIndex: SlotIndex) => void;
   readonly onDropChallengerToken: (playerId: PlayerId, slotIndex: SlotIndex) => void;
   readonly onClickSlotForSelectedChallenger: (slotIndex: SlotIndex) => void;
+  readonly onSelectPlacedChallenger: (playerId: PlayerId) => void;
+  readonly onDragStartPlacedChallenger: (playerId: PlayerId) => void;
+  readonly onDragEndPlacedChallenger: () => void;
   readonly onRemoveChallengeFromSlot: (slotIndex: SlotIndex) => void;
 }
 
@@ -42,6 +46,7 @@ export function TimelineSlot({
   activePlayerColor,
   isSelectedByActivePlayer,
   challengerPlayer,
+  isSelectedChallenger,
   isWinningSlot,
   canAcceptMysteryCard,
   canAcceptChallengeToken,
@@ -49,6 +54,9 @@ export function TimelineSlot({
   onPlaceMysteryCard,
   onDropChallengerToken,
   onClickSlotForSelectedChallenger,
+  onSelectPlacedChallenger,
+  onDragStartPlacedChallenger,
+  onDragEndPlacedChallenger,
   onRemoveChallengeFromSlot,
 }: TimelineSlotProps) {
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
@@ -155,17 +163,35 @@ export function TimelineSlot({
             initials={challengerPlayer.initials}
             colorHex={challengerPlayer.color_hex}
             size="md"
+            draggable={phase === "challenging"}
+            selected={isSelectedChallenger}
             onClick={
               phase === "challenging"
-                ? () => onRemoveChallengeFromSlot(slotIndex)
+                ? () => onSelectPlacedChallenger(challengerPlayer.id)
                 : undefined
             }
+            onDragStartToken={onDragStartPlacedChallenger}
+            onDragEndToken={onDragEndPlacedChallenger}
             title={
               phase === "challenging"
-                ? `Sprzeciw: ${challengerPlayer.name} (kliknij, aby cofnąć żeton)`
+                ? `Sprzeciw: ${challengerPlayer.name} — przeciągnij na inny wolny przedział lub kliknij, aby przenieść`
                 : `Sprzeciw: ${challengerPlayer.name}`
             }
           />
+          {phase === "challenging" && (
+            <button
+              type="button"
+              className="slot-challenge-remove"
+              title={`Cofnij żeton gracza ${challengerPlayer.name}`}
+              aria-label={`Cofnij żeton ${challengerPlayer.name}`}
+              onClick={(event) => {
+                event.stopPropagation();
+                onRemoveChallengeFromSlot(slotIndex);
+              }}
+            >
+              ✕
+            </button>
+          )}
         </div>
       ) : (
         <div className="timeline-slot__placeholder">

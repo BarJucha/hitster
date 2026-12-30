@@ -14,7 +14,27 @@ async def test_health_and_curated_playlists(api_client: httpx.AsyncClient) -> No
 
     curated = await api_client.get("/api/playlists/curated")
     assert curated.status_code == 200
-    assert len(curated.json()) >= 5
+    curated_items = curated.json()
+    assert len(curated_items) >= 1
+    assert curated_items[0]["playlist_id"] == "local_greatest_hits"
+
+    # Local curated playlists work WITHOUT calling Spotify /playlists/{id} (even unauthenticated!)
+    local_preview = await api_client.post(
+        "/api/playlists/preview",
+        json={"playlist_ref": "local_greatest_hits"},
+    )
+    assert local_preview.status_code == 200
+    assert local_preview.json()["playable_tracks"] == 140
+    assert local_preview.json()["fresh_tracks"] == 140
+
+    # Combined mode merges World + Polish curated playlists without duplicating track definitions
+    mix_preview = await api_client.post(
+        "/api/playlists/preview",
+        json={"playlist_ref": "local_world_and_polish_mix"},
+    )
+    assert mix_preview.status_code == 200
+    assert mix_preview.json()["playable_tracks"] == 236
+    assert mix_preview.json()["fresh_tracks"] == 236
 
 
 async def test_full_turn_lifecycle_anti_spoiler_and_steal(
@@ -207,7 +227,11 @@ async def test_guaranteed_card_purchase_and_anti_repeat_history(
         json={"bonus_token_player_id": None},
     )
 
-    # Now it's Marek's turn with 3 tokens -> buy guaranteed card!
+    # Now it's Marek's turn with 3 tokens -> draw first, THEN buy guaranteed card before placing!
+    draw_before_buy = await authenticated_client.post(f"/api/games/{g1['id']}/turn/draw")
+    assert draw_before_buy.status_code == 200
+    assert draw_before_buy.json()["turn"]["phase"] == "listening_and_placing"
+
     buy_res = await authenticated_client.post(f"/api/games/{g1['id']}/turn/buy-card")
     assert buy_res.status_code == 200
     bought_state = buy_res.json()

@@ -30,7 +30,7 @@ def _card(year: int, suffix: str = "a") -> TrackCard:
         ([1995], 1995, (0, 1)),  # Same year valid BOTH before and after
         ([1985, 1998, 2010], 1990, (1,)),
         ([1985, 1998, 2010], 1998, (1, 2)),
-        ([1998, 1998], 1998, (0, 1, 2)),
+        ([1998, 1998], 1998, (0, 2)),  # Gap between two identical years (slot 1) is forbidden
     ],
 )
 def test_find_valid_slots(
@@ -48,6 +48,21 @@ def test_invalid_slot_raises_validation_error() -> None:
         ChronologyJudge.is_slot_valid(timeline, 3, 2005)
     with pytest.raises(DomainValidationError):
         ChronologyJudge.is_slot_valid(timeline, -1, 1980)
+
+
+def test_same_year_gap_cannot_be_selected_or_challenged() -> None:
+    timeline = [_card(1998, "1"), _card(1998, "2")]
+    with pytest.raises(DomainValidationError):
+        ChronologyJudge.validate_selectable_slot(timeline, 1)
+
+    with pytest.raises(ChallengeRuleViolationError):
+        ChronologyJudge.validate_challenges(
+            timeline=timeline,
+            active_player_id="p1",
+            active_player_slot=0,
+            challenges=[ChallengePlacement(player_id="p2", slot_index=1)],
+            player_token_balances={"p1": 2, "p2": 2},
+        )
 
 
 def test_active_player_has_priority_on_same_year_tie() -> None:

@@ -45,3 +45,7 @@ class SpotifyPremiumRequiredError(SpotifyAuthError):
 
 class SpotifyApiError(HitsterError):
     """Raised when an upstream Spotify Web API call fails."""
+
+
+class SpotifyTrackUnplayableError(SpotifyApiError):
+    """Raised when Spotify refuses to play a specific track URI (e.g. regional restriction)."""

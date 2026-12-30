@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from hitster.domain.models import TrackCard
 from hitster.domain.types import SpotifyPlaylistId
 
 
@@ -49,9 +50,18 @@ class SpotifyPlaylistSummary:
 
 @dataclass(slots=True, frozen=True)
 class CuratedPlaylistSpec:
-    """Built-in curated playlist entry loaded from curated_playlists.json."""
+    """Built-in curated playlist entry loaded from curated_playlists.json.
+
+    Supports both inline local track lists (`local_tracks`, immune to Spotify
+    Development Mode editorial playlist restrictions) and user-owned Spotify playlist IDs.
+    """
 
     playlist_id: SpotifyPlaylistId
     name: str
     category: str
     description: str
+    local_tracks: tuple[TrackCard, ...] = ()
+
+    @property
+    def is_local(self) -> bool:
+        return len(self.local_tracks) > 0

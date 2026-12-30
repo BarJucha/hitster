@@ -141,6 +141,17 @@ export class HitsterApi {
       device_id: deviceId,
     });
   }
+
+  public resumeSnippet(
+    gameId: GameId,
+    deviceId: SpotifyDeviceId,
+    remainingSeconds: number,
+  ): Promise<void> {
+    return this.http.post<void>(`/games/${gameId}/playback/resume`, {
+      device_id: deviceId,
+      remaining_seconds: Math.max(1, Math.ceil(remainingSeconds)),
+    });
+  }
 }
 
 export const hitsterApi = new HitsterApi();

@@ -58,7 +58,8 @@ class PlaylistService:
         if not isinstance(raw_items, list):
             return []
 
-        specs: list[CuratedPlaylistSpec] = []
+        parsed_entries: list[tuple[dict[str, object], tuple[TrackCard, ...]]] = []
+        tracks_by_id: dict[str, tuple[TrackCard, ...]] = {}
         for entry in raw_items:
             if not isinstance(entry, dict):
                 continue
@@ -66,15 +67,97 @@ class PlaylistService:
             name = entry.get("name")
             if not isinstance(playlist_id, str) or not isinstance(name, str):
                 continue
+            local_tracks = self._parse_local_tracks(entry.get("tracks"))
+            parsed_entries.append((entry, local_tracks))
+            tracks_by_id[playlist_id] = local_tracks
+
+        specs: list[CuratedPlaylistSpec] = []
+        for entry, own_tracks in parsed_entries:
+            playlist_id = str(entry["id"])
+            name = str(entry["name"])
+            combine_ids = entry.get("combine_ids")
+            if isinstance(combine_ids, list) and combine_ids:
+                merged: list[TrackCard] = []
+                seen_ids: set[str] = set()
+                for src_id in combine_ids:
+                    if not isinstance(src_id, str):
+                        continue
+                    for card in tracks_by_id.get(src_id, ()):
+                        if card.spotify_id not in seen_ids:
+                            seen_ids.add(card.spotify_id)
+                            merged.append(card)
+                for card in own_tracks:
+                    if card.spotify_id not in seen_ids:
+                        seen_ids.add(card.spotify_id)
+                        merged.append(card)
+                effective_tracks = tuple(merged)
+            else:
+                effective_tracks = own_tracks
+
             specs.append(
                 CuratedPlaylistSpec(
                     playlist_id=playlist_id,
                     name=name,
                     category=str(entry.get("category") or "Ogólne"),
                     description=str(entry.get("description") or ""),
+                    local_tracks=effective_tracks,
                 )
             )
         return specs
+
+    @staticmethod
+    def _parse_local_tracks(raw_tracks: object) -> tuple[TrackCard, ...]:
+        if not isinstance(raw_tracks, list):
+            return ()
+
+        cards: list[TrackCard] = []
+        seen_ids: set[str] = set()
+        for item in raw_tracks:
+            if not isinstance(item, dict):
+                continue
+            spotify_id = item.get("spotify_id")
+            title = item.get("title")
+            artist = item.get("artist")
+            year = item.get("year")
+            if (
+                not isinstance(spotify_id, str)
+                or not spotify_id.strip()
+                or not isinstance(title, str)
+                or not title.strip()
+                or not isinstance(artist, str)
+                or not artist.strip()
+                or not isinstance(year, int)
+            ):
+                continue
+
+            cleaned_id = spotify_id.strip()
+            if cleaned_id in seen_ids:
+                continue
+            seen_ids.add(cleaned_id)
+
+            raw_uri = item.get("uri")
+            uri = (
+                raw_uri.strip()
+                if isinstance(raw_uri, str) and raw_uri.strip().startswith("spotify:track:")
+                else f"spotify:track:{cleaned_id}"
+            )
+            raw_duration = item.get("duration_ms")
+            duration_ms = (
+                raw_duration
+                if isinstance(raw_duration, int) and raw_duration > 0
+                else 210_000
+            )
+            cards.append(
+                TrackCard(
+                    spotify_id=cleaned_id,
+                    uri=uri,
+                    title=title.strip(),
+                    artist=artist.strip(),
+                    release_year=year,
+                    duration_ms=duration_ms,
+                )
+            )
+        return tuple(cards)
 
     async def list_user_playlists(self) -> list[SpotifyPlaylistSummary]:
         """Fetch playlists from the authenticated Spotify account, prioritizing owned ones."""
@@ -96,8 +179,27 @@ class PlaylistService:
         self,
         raw_playlist_ref: str,
     ) -> PlaylistInspectionResult:
-        """Resolve playlist URL/ID, fetch playable tracks, cache in SQLite, and count fresh ones."""
-        playlist_id = extract_playlist_id(raw_playlist_ref)
+        """Resolve local curated playlist OR Spotify URL/ID, cache in SQLite, count fresh tracks."""
+        cleaned_ref = raw_playlist_ref.strip()
+        curated_by_id = {c.playlist_id: c for c in self.list_curated_playlists()}
+        local_match = curated_by_id.get(cleaned_ref)
+
+        if local_match is not None and local_match.is_local:
+            tracks = list(local_match.local_tracks)
+            await self._track_repo.upsert_many(tracks)
+            played_map = await self._history_repo.get_played_map([t.spotify_id for t in tracks])
+            fresh_count = sum(1 for t in tracks if t.spotify_id not in played_map)
+            return PlaylistInspectionResult(
+                playlist_id=local_match.playlist_id,
+                name=local_match.name,
+                description=local_match.description,
+                owner_name="Hitster (lokalna)",
+                playable_tracks=len(tracks),
+                fresh_tracks=fresh_count,
+                tracks=tracks,
+            )
+
+        playlist_id = extract_playlist_id(cleaned_ref)
         token = await self._auth.get_valid_access_token()
         summary, tracks = await self._spotify.get_playlist_with_tracks(token, playlist_id)
 
@@ -111,7 +213,6 @@ class PlaylistService:
         fresh_count = sum(1 for t in tracks if t.spotify_id not in played_map)
 
         # Prefer curated Polish name/description when matching a built-in curated ID
-        curated_by_id = {c.playlist_id: c for c in self.list_curated_playlists()}
         curated_match = curated_by_id.get(summary.playlist_id)
         effective_name = curated_match.name if curated_match is not None else summary.name
         effective_desc = (

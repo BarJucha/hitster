@@ -105,6 +105,15 @@ class FakeSpotifyClient:
     ) -> None:
         self.pause_calls.append(device_id)
 
+    async def find_playable_track_uri(
+        self,
+        access_token: str,
+        *,
+        title: str,
+        artist: str,
+    ) -> SpotifyUri | None:
+        return None
+
 
 @pytest.fixture
 def fake_spotify() -> FakeSpotifyClient:

@@ -64,6 +64,10 @@ class DatabaseManager:
         await self._engine.dispose()
 
     async def session(self) -> AsyncIterator[AsyncSession]:
-        """Yield a transactional async database session."""
+        """Yield a transactional async database session, ensuring clean connection check-in."""
         async with self._session_factory() as db_session:
-            yield db_session
+            try:
+                yield db_session
+            except Exception:
+                await db_session.rollback()
+                raise

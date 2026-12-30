@@ -16,6 +16,8 @@ export interface SpotifyPlayerHookState {
   readonly isPlaying: boolean;
   readonly sdkError: string | null;
   readonly activateAudio: () => Promise<void>;
+  readonly pauseLocal: () => Promise<void>;
+  readonly resumeLocal: () => Promise<void>;
 }
 
 export function useSpotifyPlayer(enabled: boolean): SpotifyPlayerHookState {
@@ -137,11 +139,29 @@ export function useSpotifyPlayer(enabled: boolean): SpotifyPlayerHookState {
     }
   }, []);
 
+  const pauseLocal = useCallback(async (): Promise<void> => {
+    if (playerRef.current) {
+      try {
+        await playerRef.current.pause();
+      } catch {
+        // Ignore if already paused
+      }
+    }
+  }, []);
+
+  const resumeLocal = useCallback(async (): Promise<void> => {
+    if (playerRef.current) {
+      await playerRef.current.resume();
+    }
+  }, []);
+
   return {
     deviceId,
     isReady,
     isPlaying,
     sdkError,
     activateAudio,
+    pauseLocal,
+    resumeLocal,
   };
 }

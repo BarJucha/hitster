@@ -91,11 +91,23 @@ def get_game_service(
     playlist_service: Annotated[PlaylistService, Depends(get_playlist_service)],
     auth_service: Annotated[AuthService, Depends(get_auth_service)],
 ) -> GameService:
+    async def _fetch_background_token() -> str:
+        async with container.db_manager.session_factory() as bg_session:
+            bg_auth = AuthService(
+                session=bg_session,
+                settings=container.settings,
+                spotify_client=container.spotify_client,
+                state_store=container.oauth_state_store,
+                refresh_lock=container.oauth_refresh_lock,
+            )
+            return await bg_auth.get_valid_access_token(require_premium=False)
+
     return GameService(
         session=session,
         playlist_service=playlist_service,
         auth_service=auth_service,
         spotify_client=container.spotify_client,
         playback_coordinator=container.playback_coordinator,
+        background_token_provider=_fetch_background_token,
         snippet_duration_seconds=container.settings.snippet_duration_seconds,
     )

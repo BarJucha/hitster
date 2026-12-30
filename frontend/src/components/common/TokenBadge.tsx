@@ -1,10 +1,13 @@
 /**
- * Colored Hitster token badge displaying player initials and optional token count.
+ * High-visibility Hitster token badge using `/hitster_token.png` (with initials fallback)
+ * framed in the player's neon color.
  */
 
-import type { DragEvent } from "react";
+import { useState, type DragEvent } from "react";
 import { DRAG_MIME_TYPE, encodeDragPayload } from "@/hooks/dragPayloads";
 import type { HexColor, PlayerId } from "@/types/domain";
+
+const TOKEN_IMAGE_SRC = "/hitster_token.png";
 
 export interface TokenBadgeProps {
   readonly playerId: PlayerId;
@@ -37,6 +40,8 @@ export function TokenBadge({
   onDragStartToken,
   onDragEndToken,
 }: TokenBadgeProps) {
+  const [imageMissing, setImageMissing] = useState<boolean>(false);
+
   const handleDragStart = (event: DragEvent<HTMLButtonElement>): void => {
     if (!draggable || disabled) {
       event.preventDefault();
@@ -77,7 +82,20 @@ export function TokenBadge({
       aria-label={`Żeton ${playerName}`}
     >
       <span className="token-badge__disc">
-        <span className="token-badge__initials">{initials}</span>
+        {!imageMissing ? (
+          <img
+            src={TOKEN_IMAGE_SRC}
+            alt=""
+            className="token-badge__img"
+            draggable={false}
+            onError={() => setImageMissing(true)}
+          />
+        ) : (
+          <span className="token-badge__initials">{initials}</span>
+        )}
+        {!imageMissing && (
+          <span className="token-badge__corner-tag">{initials}</span>
+        )}
       </span>
       {count !== undefined && <span className="token-badge__count">×{count}</span>}
     </button>

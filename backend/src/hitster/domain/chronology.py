@@ -14,6 +14,13 @@ class ChronologyJudge:
     """Evaluates timeline slot validity, insertion positions, and challenge outcomes."""
 
     @staticmethod
+    def is_same_year_gap(timeline: Sequence[TrackCard], slot_index: SlotIndex) -> bool:
+        """Return True if `slot_index` sits strictly between two cards of identical year."""
+        if slot_index <= 0 or slot_index >= len(timeline):
+            return False
+        return timeline[slot_index - 1].effective_year == timeline[slot_index].effective_year
+
+    @staticmethod
     def validate_slot_index(timeline: Sequence[TrackCard], slot_index: SlotIndex) -> None:
         """Ensure slot_index falls within [0, len(timeline)]."""
         max_slot = len(timeline)
@@ -21,6 +28,15 @@ class ChronologyJudge:
             raise DomainValidationError(
                 f"Nieprawidłowy indeks przedziału ({slot_index}). "
                 f"Dozwolony zakres to 0..{max_slot}."
+            )
+
+    @classmethod
+    def validate_selectable_slot(cls, timeline: Sequence[TrackCard], slot_index: SlotIndex) -> None:
+        """Ensure `slot_index` is in range and not between two cards of the same release year."""
+        cls.validate_slot_index(timeline, slot_index)
+        if cls.is_same_year_gap(timeline, slot_index):
+            raise DomainValidationError(
+                "Nie można wybrać przedziału pomiędzy dwiema kartami z tego samego roku."
             )
 
     @classmethod
@@ -33,9 +49,12 @@ class ChronologyJudge:
         """Check whether placing a card of `candidate_year` at `slot_index` is chronological.
 
         Non-strict inequalities (<=, >=) implement the rule that an identical release year
-        is valid both immediately before and immediately after an existing card of that year.
+        is valid immediately before or after a block of cards of that year, while gaps
+        strictly between two cards of the same year are never selectable.
         """
         cls.validate_slot_index(timeline, slot_index)
+        if cls.is_same_year_gap(timeline, slot_index):
+            return False
         if not timeline:
             return True
 
@@ -107,6 +126,10 @@ class ChronologyJudge:
                     "Każdy przeciwnik może wyłożyć maksymalnie 1 żeton w jednej turze."
                 )
             cls.validate_slot_index(timeline, placement.slot_index)
+            if cls.is_same_year_gap(timeline, placement.slot_index):
+                raise ChallengeRuleViolationError(
+                    "Nie można położyć żetonu pomiędzy dwiema kartami z tego samego roku."
+                )
 
             if placement.slot_index == active_player_slot:
                 raise ChallengeRuleViolationError(

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import uuid
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
@@ -34,6 +34,7 @@ from hitster.domain.exceptions import (
     InvalidStateTransitionError,
     PlaybackLimitReachedError,
     ResourceNotFoundError,
+    SpotifyTrackUnplayableError,
 )
 from hitster.domain.models import ChallengePlacement, TrackCard
 from hitster.domain.types import (
@@ -83,6 +84,7 @@ class GameService:
         auth_service: AuthService,
         spotify_client: SpotifyClientProtocol,
         playback_coordinator: SnippetPlaybackCoordinator,
+        background_token_provider: Callable[[], Awaitable[str]] | None = None,
         snippet_duration_seconds: int = 30,
     ) -> None:
         self._session = session
@@ -92,6 +94,7 @@ class GameService:
         self._auth = auth_service
         self._spotify = spotify_client
         self._playback = playback_coordinator
+        self._background_token_provider = background_token_provider
         self._snippet_seconds = snippet_duration_seconds
 
     async def get_game(self, game_id: GameId) -> GameModel:
@@ -211,6 +214,7 @@ class GameService:
 
         next_item.status = DeckItemStatus.ACTIVE.value
         turn.track_spotify_id = next_item.track_spotify_id
+        turn.track = next_item.track
         turn.phase = TurnPhase.LISTENING_AND_PLACING.value
         turn.play_count = 0
         turn.placed_slot_index = None
@@ -220,9 +224,16 @@ class GameService:
         return await self.get_game(game_id)
 
     async def buy_guaranteed_card(self, game_id: GameId) -> GameModel:
-        """Spend 3 tokens at the start of turn to draw & immediately place a guaranteed card."""
+        """Spend 3 tokens before confirming placement to gain a guaranteed chronological card.
+
+        Allowed in both `CHOOSE_ACTION` (draws next deck card) and `LISTENING_AND_PLACING`
+        (converts the currently drawn song into a guaranteed card without guessing).
+        """
         game = await self.get_game(game_id)
-        turn = self._require_active_turn(game, expected_phases=(TurnPhase.CHOOSE_ACTION,))
+        turn = self._require_active_turn(
+            game,
+            expected_phases=(TurnPhase.CHOOSE_ACTION, TurnPhase.LISTENING_AND_PLACING),
+        )
         active_player = self._find_player(game, turn.active_player_id)
 
         if active_player.tokens < GUARANTEED_CARD_TOKEN_COST:
@@ -231,17 +242,22 @@ class GameService:
                 f"(masz {active_player.tokens})."
             )
 
-        next_item = self._next_available_deck_item(game)
-        if next_item is None:
+        if turn.phase == TurnPhase.LISTENING_AND_PLACING.value:
+            await self._best_effort_pause(game.id)
+            target_item = self._find_active_deck_item(game, turn.track_spotify_id)
+        else:
+            target_item = self._next_available_deck_item(game)
+
+        if target_item is None:
             self._finish_game_by_deck_exhaustion(game, turn)
             await self._games.commit()
             return await self.get_game(game_id)
 
         active_player.tokens -= GUARANTEED_CARD_TOKEN_COST
-        next_item.status = DeckItemStatus.WON.value
-        next_item.owner_player_id = active_player.id
+        target_item.status = DeckItemStatus.WON.value
+        target_item.owner_player_id = active_player.id
 
-        card = next_item.track.to_domain()
+        card = target_item.track.to_domain()
         timeline_domain = self._player_domain_timeline(active_player)
         insert_slot = ChronologyJudge.find_insertion_index(timeline_domain, card.effective_year)
         self._insert_card_into_player_timeline(
@@ -252,6 +268,7 @@ class GameService:
         )
 
         turn.track_spotify_id = card.spotify_id
+        turn.track = target_item.track
         turn.placed_slot_index = insert_slot
         turn.winning_slot_index = insert_slot
         turn.resolution_outcome = TurnResolutionOutcome.GUARANTEED_PURCHASE.value
@@ -295,6 +312,7 @@ class GameService:
 
         next_item.status = DeckItemStatus.ACTIVE.value
         turn.track_spotify_id = next_item.track_spotify_id
+        turn.track = next_item.track
         turn.play_count = 0
         turn.placed_slot_index = None
 
@@ -311,7 +329,7 @@ class GameService:
         active_player = self._find_player(game, turn.active_player_id)
         timeline_domain = self._player_domain_timeline(active_player)
 
-        ChronologyJudge.validate_slot_index(timeline_domain, slot_index)
+        ChronologyJudge.validate_selectable_slot(timeline_domain, slot_index)
 
         turn.placed_slot_index = slot_index
         turn.phase = TurnPhase.CHALLENGING.value
@@ -518,21 +536,70 @@ class GameService:
             )
 
         access_token = await self._auth.get_valid_access_token(require_premium=False)
-        start_ms = compute_snippet_start_ms(turn.track.duration_ms, self._snippet_seconds)
 
-        await self._spotify.start_track_playback(
-            access_token,
-            device_id=device_id,
-            track_uri=turn.track.uri,
-            position_ms=start_ms,
-        )
+        # If a track URI is region-locked (HTTP 403 Restriction violated), first resolve a
+        # playable regional URI via Spotify /v1/search (caching it in SQLite). If still
+        # unplayable on first listen, silently swap for the next available deck card (0 tokens).
+        max_attempts = 4 if turn.play_count == 0 else 1
+        for attempt in range(max_attempts):
+            assert turn.track is not None
+            start_ms = compute_snippet_start_ms(turn.track.duration_ms, self._snippet_seconds)
+            try:
+                await self._spotify.start_track_playback(
+                    access_token,
+                    device_id=device_id,
+                    track_uri=turn.track.uri,
+                    position_ms=start_ms,
+                )
+                break
+            except SpotifyTrackUnplayableError:
+                relocated_uri = await self._spotify.find_playable_track_uri(
+                    access_token,
+                    title=turn.track.title,
+                    artist=turn.track.artist,
+                )
+                if relocated_uri and relocated_uri != turn.track.uri:
+                    turn.track.uri = relocated_uri
+                    try:
+                        await self._spotify.start_track_playback(
+                            access_token,
+                            device_id=device_id,
+                            track_uri=relocated_uri,
+                            position_ms=start_ms,
+                        )
+                        break
+                    except SpotifyTrackUnplayableError:
+                        pass
+
+                if turn.play_count > 0 or attempt >= max_attempts - 1:
+                    raise
+                replacement = self._next_available_deck_item(game)
+                if replacement is None:
+                    raise
+                bad_item = self._find_active_deck_item(game, turn.track_spotify_id)
+                if bad_item is not None:
+                    bad_item.status = DeckItemStatus.DISCARDED.value
+                replacement.status = DeckItemStatus.ACTIVE.value
+                turn.track_spotify_id = replacement.track_spotify_id
+                turn.track = replacement.track
+                await self._history.mark_played(
+                    [replacement.track_spotify_id], game_id=game.id
+                )
 
         turn.play_count += 1
         await self._games.commit()
 
+        token_provider = self._background_token_provider
+        spotify_client = self._spotify
+
         async def _auto_pause(target_device: SpotifyDeviceId) -> None:
-            token = await self._auth.get_valid_access_token(require_premium=False)
-            await self._spotify.pause_playback(token, device_id=target_device)
+            # Always use a fresh DB session in background tasks (never a closed request session)
+            token = (
+                await token_provider()
+                if token_provider is not None
+                else access_token
+            )
+            await spotify_client.pause_playback(token, device_id=target_device)
 
         self._playback.schedule_auto_pause(
             game_id=game.id,
@@ -555,6 +622,39 @@ class GameService:
         target_device = device_id or self._playback.get_last_device(game_id)
         access_token = await self._auth.get_valid_access_token(require_premium=False)
         await self._spotify.pause_playback(access_token, device_id=target_device)
+
+    async def resume_current_track_timer(
+        self,
+        game_id: GameId,
+        *,
+        device_id: SpotifyDeviceId,
+        remaining_seconds: int,
+    ) -> None:
+        """Reschedule backend auto-pause after a mid-snippet resume without costing a replay."""
+        game = await self.get_game(game_id)
+        self._require_active_turn(
+            game,
+            expected_phases=(TurnPhase.LISTENING_AND_PLACING,),
+        )
+        clamped_seconds = max(1, min(remaining_seconds, self._snippet_seconds))
+        fallback_token = await self._auth.get_valid_access_token(require_premium=False)
+        token_provider = self._background_token_provider
+        spotify_client = self._spotify
+
+        async def _auto_pause(target_device: SpotifyDeviceId) -> None:
+            token = (
+                await token_provider()
+                if token_provider is not None
+                else fallback_token
+            )
+            await spotify_client.pause_playback(token, device_id=target_device)
+
+        self._playback.schedule_auto_pause(
+            game_id=game.id,
+            device_id=device_id,
+            duration_seconds=clamped_seconds,
+            pause_callback=_auto_pause,
+        )
 
     async def _best_effort_pause(self, game_id: GameId) -> None:
         """Stop audio quietly on skip/reveal transitions without failing game state updates."""

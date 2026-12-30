@@ -181,3 +181,8 @@ class PlaybackRequest(BaseModel):
 
 class PausePlaybackRequest(BaseModel):
     device_id: str | None = Field(default=None, max_length=256)
+
+
+class ResumePlaybackRequest(BaseModel):
+    device_id: str = Field(..., min_length=1, max_length=256)
+    remaining_seconds: int = Field(..., ge=1, le=120)

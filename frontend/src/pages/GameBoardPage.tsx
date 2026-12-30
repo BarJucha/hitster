@@ -1,5 +1,6 @@
 /**
- * Screen 3: 3-zone Game Board (compact opponents on top, enlarged active player center, controls bottom).
+ * Screen 3: 3-zone Game Board (compact opponents on top, enlarged active player center, controls bottom)
+ * plus centered RevealModal upon card reveal.
  */
 
 import { useEffect, useState } from "react";
@@ -7,6 +8,7 @@ import { hitsterApi } from "@/api/hitsterApi";
 import { ActiveStage } from "@/components/board/ActiveStage";
 import { ControlBar } from "@/components/board/ControlBar";
 import { OpponentRow } from "@/components/board/OpponentRow";
+import { RevealModal } from "@/components/board/RevealModal";
 import { useSnippetTimer } from "@/hooks/useSnippetTimer";
 import type {
   ChallengePlacement,
@@ -21,6 +23,8 @@ export interface GameBoardPageProps {
   readonly deviceId: SpotifyDeviceId | null;
   readonly sdkReady: boolean;
   readonly activateAudio: () => Promise<void>;
+  readonly pauseLocal: () => Promise<void>;
+  readonly resumeLocal: () => Promise<void>;
   readonly onGameUpdated: (nextGame: GameState) => void;
   readonly onExitToLobby: () => void;
   readonly onError: (message: string) => void;
@@ -31,6 +35,8 @@ export function GameBoardPage({
   deviceId,
   sdkReady,
   activateAudio,
+  pauseLocal,
+  resumeLocal,
   onGameUpdated,
   onExitToLobby,
   onError,
@@ -58,22 +64,77 @@ export function GameBoardPage({
   const activePlayer =
     game.players.find((p) => p.id === game.current_player_id) ?? game.players[0];
 
-  // Order remaining players starting after active player in clockwise turn order
+  // Order remaining players bottom-to-top so the next player in queue sits at the bottom,
+  // directly above the active player's stage.
   const activeIdx = game.players.findIndex((p) => p.id === activePlayer.id);
   const opponentPlayers = [
     ...game.players.slice(activeIdx + 1),
     ...game.players.slice(0, activeIdx),
-  ];
+  ].reverse();
 
   const challengedPlayerIds = new Set(game.turn.challenges.map((c) => c.player_id));
 
-  const runAction = async (fn: () => Promise<GameState>): Promise<void> => {
+  const runAction = async (fn: () => Promise<GameState>): Promise<GameState | null> => {
     setIsBusy(true);
     try {
       const updated = await fn();
       onGameUpdated(updated);
+      return updated;
     } catch (err) {
       onError(err instanceof Error ? err.message : "Wystąpił błąd podczas wykonywania akcji.");
+      return null;
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
+  const triggerAutoPlayIfReady = async (targetGame: GameState): Promise<void> => {
+    if (
+      targetGame.turn.phase !== "listening_and_placing" ||
+      !deviceId ||
+      !sdkReady
+    ) {
+      return;
+    }
+    try {
+      const played = await hitsterApi.playSnippet(targetGame.id, deviceId);
+      snippetTimer.startTimer();
+      onGameUpdated(played);
+    } catch (err) {
+      onError(
+        err instanceof Error
+          ? err.message
+          : "Wylosowano utwór, ale nie udało się automatycznie uruchomić audio.",
+      );
+    }
+  };
+
+  const handleDrawTrack = async (): Promise<void> => {
+    await activateAudio();
+    setIsBusy(true);
+    try {
+      const drawn = await hitsterApi.drawTurnTrack(game.id);
+      onGameUpdated(drawn);
+      await triggerAutoPlayIfReady(drawn);
+    } catch (err) {
+      onError(err instanceof Error ? err.message : "Nie udało się wylosować utworu.");
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
+  const handleSkipTrack = async (): Promise<void> => {
+    await activateAudio();
+    await pauseLocal();
+    snippetTimer.resetTimer();
+    setDraftPlacedSlot(null);
+    setIsBusy(true);
+    try {
+      const skipped = await hitsterApi.skipTurnTrack(game.id);
+      onGameUpdated(skipped);
+      await triggerAutoPlayIfReady(skipped);
+    } catch (err) {
+      onError(err instanceof Error ? err.message : "Nie udało się pominąć utworu.");
     } finally {
       setIsBusy(false);
     }
@@ -98,11 +159,27 @@ export function GameBoardPage({
   };
 
   const handlePauseSnippet = async (): Promise<void> => {
-    snippetTimer.stopTimer();
+    snippetTimer.pauseTimer();
+    await pauseLocal();
     try {
       await hitsterApi.pauseSnippet(game.id, deviceId);
     } catch (err) {
       onError(err instanceof Error ? err.message : "Nie udało się zatrzymać odtwarzania.");
+    }
+  };
+
+  const handleResumeSnippet = async (): Promise<void> => {
+    if (!deviceId) {
+      onError("Odtwarzacz Spotify Web Playback SDK nie jest jeszcze połączony.");
+      return;
+    }
+    const remaining = Math.max(1, Math.ceil(snippetTimer.remainingSeconds));
+    try {
+      await resumeLocal();
+      snippetTimer.resumeTimer();
+      await hitsterApi.resumeSnippet(game.id, deviceId, remaining);
+    } catch (err) {
+      onError(err instanceof Error ? err.message : "Nie udało się wznowić odtwarzania.");
     }
   };
 
@@ -116,6 +193,7 @@ export function GameBoardPage({
     if (slotIndex === game.turn.placed_slot_index) {
       return;
     }
+    // Moving an existing challenger token replaces their previous slot atomically
     const filtered = game.turn.challenges.filter(
       (c) => c.player_id !== playerId && c.slot_index !== slotIndex,
     );
@@ -133,8 +211,13 @@ export function GameBoardPage({
       return;
     }
     const nextChallenges = game.turn.challenges.filter((c) => c.slot_index !== slotIndex);
+    setSelectedChallengerId(null);
     await runAction(() => hitsterApi.updateChallenges(game.id, nextChallenges));
   };
+
+  const showRevealModal =
+    (game.turn.phase === "revealed" || game.turn.phase === "guaranteed_revealed") &&
+    game.turn.revealed_track !== null;
 
   return (
     <div className="game-board">
@@ -152,6 +235,7 @@ export function GameBoardPage({
             type="button"
             className="btn btn--ghost btn--sm"
             onClick={() => {
+              void pauseLocal();
               void hitsterApi.pauseSnippet(game.id, deviceId).catch(() => undefined);
               onExitToLobby();
             }}
@@ -196,6 +280,11 @@ export function GameBoardPage({
         draggingChallengerId={draggingChallengerId}
         onSelectMysterySlot={(slotIdx) => setDraftPlacedSlot(slotIdx)}
         onPlaceChallenge={(pid, slotIdx) => void handlePlaceChallenge(pid, slotIdx)}
+        onSelectChallenger={(pid) =>
+          setSelectedChallengerId((curr) => (curr === pid ? null : pid))
+        }
+        onDragStartChallenger={(pid) => setDraggingChallengerId(pid)}
+        onDragEndChallenger={() => setDraggingChallengerId(null)}
         onRemoveChallengeFromSlot={(slotIdx) =>
           void handleRemoveChallengeFromSlot(slotIdx)
         }
@@ -208,36 +297,46 @@ export function GameBoardPage({
         turn={game.turn}
         remainingDeckCards={game.remaining_deck_cards}
         draftPlacedSlot={draftPlacedSlot}
-        bonusRecipientId={bonusRecipientId}
         sdkReady={sdkReady}
         isSnippetRunning={snippetTimer.isTimerRunning}
+        isPausedMidSnippet={snippetTimer.isPausedMidSnippet}
         snippetElapsedSeconds={snippetTimer.elapsedSeconds}
         isBusy={isBusy}
-        onDrawTrack={() => void runAction(() => hitsterApi.drawTurnTrack(game.id))}
-        onBuyGuaranteedCard={() =>
-          void runAction(() => hitsterApi.buyGuaranteedCard(game.id))
-        }
+        onDrawTrack={() => void handleDrawTrack()}
+        onBuyGuaranteedCard={() => {
+          snippetTimer.resetTimer();
+          void pauseLocal();
+          void runAction(() => hitsterApi.buyGuaranteedCard(game.id));
+        }}
         onPlaySnippet={() => void handlePlaySnippet()}
         onPauseSnippet={() => void handlePauseSnippet()}
-        onSkipTrack={() => {
-          snippetTimer.resetTimer();
-          setDraftPlacedSlot(null);
-          void runAction(() => hitsterApi.skipTurnTrack(game.id));
-        }}
+        onResumeSnippet={() => void handleResumeSnippet()}
+        onSkipTrack={() => void handleSkipTrack()}
         onConfirmPlacement={() => {
           if (draftPlacedSlot !== null) {
             void runAction(() => hitsterApi.placeTurnCard(game.id, draftPlacedSlot));
           }
         }}
         onRevealCard={() => {
-          snippetTimer.stopTimer();
+          snippetTimer.resetTimer();
+          void pauseLocal();
           void runAction(() => hitsterApi.revealTurnCard(game.id));
         }}
-        onSelectBonusRecipient={setBonusRecipientId}
-        onFinishTurn={() =>
-          void runAction(() => hitsterApi.finishTurn(game.id, bonusRecipientId))
-        }
       />
+
+      {/* Centered large card reveal modal */}
+      {showRevealModal && (
+        <RevealModal
+          turn={game.turn}
+          players={game.players}
+          bonusRecipientId={bonusRecipientId}
+          isBusy={isBusy}
+          onSelectBonusRecipient={setBonusRecipientId}
+          onFinishTurn={() =>
+            void runAction(() => hitsterApi.finishTurn(game.id, bonusRecipientId))
+          }
+        />
+      )}
     </div>
   );
 }

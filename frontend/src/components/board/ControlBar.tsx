@@ -4,7 +4,6 @@
 
 import { MysteryCard } from "@/components/cards/MysteryCard";
 import type {
-  PlayerId,
   PlayerState,
   SlotIndex,
   TurnResolutionOutcome,
@@ -17,20 +16,19 @@ export interface ControlBarProps {
   readonly turn: TurnState;
   readonly remainingDeckCards: number;
   readonly draftPlacedSlot: SlotIndex | null;
-  readonly bonusRecipientId: PlayerId | null;
   readonly sdkReady: boolean;
   readonly isSnippetRunning: boolean;
+  readonly isPausedMidSnippet: boolean;
   readonly snippetElapsedSeconds: number;
   readonly isBusy: boolean;
   readonly onDrawTrack: () => void;
   readonly onBuyGuaranteedCard: () => void;
   readonly onPlaySnippet: () => void;
   readonly onPauseSnippet: () => void;
+  readonly onResumeSnippet: () => void;
   readonly onSkipTrack: () => void;
   readonly onConfirmPlacement: () => void;
   readonly onRevealCard: () => void;
-  readonly onSelectBonusRecipient: (playerId: PlayerId | null) => void;
-  readonly onFinishTurn: () => void;
 }
 
 function describeOutcome(
@@ -67,20 +65,19 @@ export function ControlBar({
   turn,
   remainingDeckCards,
   draftPlacedSlot,
-  bonusRecipientId,
   sdkReady,
   isSnippetRunning,
+  isPausedMidSnippet,
   snippetElapsedSeconds,
   isBusy,
   onDrawTrack,
   onBuyGuaranteedCard,
   onPlaySnippet,
   onPauseSnippet,
+  onResumeSnippet,
   onSkipTrack,
   onConfirmPlacement,
   onRevealCard,
-  onSelectBonusRecipient,
-  onFinishTurn,
 }: ControlBarProps) {
   const canListenPhase = turn.phase === "listening_and_placing";
   const playsRemaining = Math.max(0, turn.max_plays - turn.play_count);
@@ -104,9 +101,34 @@ export function ControlBar({
         <div className="audio-controls">
           {canListenPhase ? (
             <>
+              {isSnippetRunning ? (
+                <button
+                  type="button"
+                  className="btn btn--ghost"
+                  disabled={isBusy}
+                  onClick={onPauseSnippet}
+                >
+                  ⏸ Pauza
+                </button>
+              ) : isPausedMidSnippet ? (
+                <button
+                  type="button"
+                  className="btn btn--primary"
+                  disabled={isBusy || !sdkReady}
+                  onClick={onResumeSnippet}
+                  title="Wznów odtwarzanie od miejsca pauzy (nie zużywa powtórki)"
+                >
+                  ▶ Wznów
+                </button>
+              ) : null}
+
               <button
                 type="button"
-                className="btn btn--primary"
+                className={
+                  isSnippetRunning || isPausedMidSnippet
+                    ? "btn btn--ghost"
+                    : "btn btn--primary"
+                }
                 disabled={isBusy || !sdkReady || playsRemaining <= 0}
                 onClick={onPlaySnippet}
                 title={
@@ -116,22 +138,11 @@ export function ControlBar({
                       ? "Wykorzystano wszystkie 3 odsłuchania tego utworu"
                       : turn.play_count === 0
                         ? "Odtwórz fragment utworu"
-                        : "Powtórz odsłuchanie fragmentu"
+                        : "Odtwórz fragment od początku (zużywa 1 powtórkę)"
                 }
               >
                 {turn.play_count === 0 ? "▶ Odtwórz utwór" : "↻ Powtórz odsłuch"}
               </button>
-
-              {isSnippetRunning && (
-                <button
-                  type="button"
-                  className="btn btn--ghost"
-                  disabled={isBusy}
-                  onClick={onPauseSnippet}
-                >
-                  ⏸ Pauza
-                </button>
-              )}
             </>
           ) : (
             <div className="audio-idle-pill">
@@ -208,6 +219,15 @@ export function ControlBar({
           <>
             <button
               type="button"
+              className="btn btn--gold"
+              disabled={isBusy || activePlayer.tokens < 3}
+              onClick={onBuyGuaranteedCard}
+              title="Wymień 3 żetony, aby gwarantowanie zdobyć tę kartę bez zgadywania"
+            >
+              Kup kartę (3 ●)
+            </button>
+            <button
+              type="button"
               className="btn btn--ghost"
               disabled={isBusy || activePlayer.tokens < 1 || remainingDeckCards < 1}
               onClick={onSkipTrack}
@@ -233,45 +253,8 @@ export function ControlBar({
             disabled={isBusy}
             onClick={onRevealCard}
           >
-            Odkryj kartę! ({turn.challenges.length} sprzeciwów)
+            Odkryj kartę! ({turn.challenges.length})
           </button>
-        )}
-
-        {(turn.phase === "revealed" || turn.phase === "guaranteed_revealed") && (
-          <div className="finish-turn-panel">
-            <div className="bonus-selector">
-              <span className="bonus-selector__label">+1 żeton z banku (opcjonalnie):</span>
-              <div className="bonus-selector__pills">
-                <button
-                  type="button"
-                  className={`bonus-pill ${bonusRecipientId === null ? "bonus-pill--active" : ""}`}
-                  onClick={() => onSelectBonusRecipient(null)}
-                >
-                  Brak
-                </button>
-                {allPlayers.map((pl) => (
-                  <button
-                    key={pl.id}
-                    type="button"
-                    className={`bonus-pill ${bonusRecipientId === pl.id ? "bonus-pill--active" : ""}`}
-                    style={{ "--pill-color": pl.color_hex } as React.CSSProperties}
-                    onClick={() => onSelectBonusRecipient(pl.id)}
-                  >
-                    {pl.name}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="btn btn--primary btn--lg"
-              disabled={isBusy}
-              onClick={onFinishTurn}
-            >
-              Następna tura →
-            </button>
-          </div>
         )}
       </div>
     </footer>

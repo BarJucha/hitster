@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from sqlalchemy import select
+from sqlalchemy import Select, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -23,7 +23,7 @@ class GameRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
-    def _base_eager_query(self):  # type: ignore[no-untyped-def]
+    def _base_eager_query(self) -> Select[GameModel]:
         return select(GameModel).options(
             selectinload(GameModel.players)
             .selectinload(PlayerModel.timeline_cards)

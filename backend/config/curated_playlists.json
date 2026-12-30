@@ -1,0 +1,38 @@
+[
+  {
+    "id": "37i9dQZF1DX4UtSsGT1Sbe",
+    "name": "All Out 80s",
+    "category": "Dekady",
+    "description": "Największe światowe przeboje lat 80."
+  },
+  {
+    "id": "37i9dQZF1DXbTxeAdrVG2l",
+    "name": "All Out 90s",
+    "category": "Dekady",
+    "description": "Klasyki popu, rocka i dance z lat 90."
+  },
+  {
+    "id": "37i9dQZF1DX4o1oenSJRJd",
+    "name": "All Out 2000s",
+    "category": "Dekady",
+    "description": "Hity pierwszej dekady XXI wieku."
+  },
+  {
+    "id": "37i9dQZF1DX5Ejj0EkURtP",
+    "name": "All Out 2010s",
+    "category": "Dekady",
+    "description": "Najpopularniejsze utwory lat 2010–2019."
+  },
+  {
+    "id": "37i9dQZF1DXcBWIGoYBM5M",
+    "name": "Today's Top Hits",
+    "category": "Współczesne",
+    "description": "Najnowsze światowe hity z ostatnich lat."
+  },
+  {
+    "id": "37i9dQZF1DWXJnyndhASBe",
+    "name": "Polskie Przeboje Wszech Czasów",
+    "category": "Polskie",
+    "description": "Przekrój najbardziej znanych polskich piosenek."
+  }
+]

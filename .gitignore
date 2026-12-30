@@ -13,5 +13,26 @@ Thumbs.db
 .env.local
 .env.*.local
 
+# Local runtime data (SQLite DB & OAuth tokens)
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Frontend & Node
+node_modules/
+frontend/dist/
+.nodeenv/
+
 # Logs
 *.log
